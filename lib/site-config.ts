@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
   businessName: 'DeccanGrid Studio',
   legalName: 'DeccanGrid Studio Web & Local SEO',
   tagline: 'Website Design, Development & Local SEO in Shivajinagar, Bengaluru',
-  defaultDomain: 'https://deccangrid.in',
+  defaultDomain: 'https://deccan-grid.vercel.app',
   phoneDisplay: '+91 80 4128 7490',
   phoneHref: '+918041287490',
   whatsappNumber: '919845074910',
@@ -56,13 +56,6 @@ export function normalizeBaseUrl(raw?: string | null): string {
 export function getStaticBaseUrl(): string {
   if (process.env.SITE_URL && process.env.SITE_URL.trim().length > 0) {
     return normalizeBaseUrl(process.env.SITE_URL);
-  }
-  if (
-    process.env.APP_URL &&
-    process.env.APP_URL.trim().length > 0 &&
-    process.env.APP_URL !== 'MY_APP_URL'
-  ) {
-    return normalizeBaseUrl(process.env.APP_URL);
   }
   return SITE_CONFIG.defaultDomain;
 }
