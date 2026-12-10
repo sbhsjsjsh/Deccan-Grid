@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, ArrowUpRight, Check, MapPin, Phone, Clock } from 'lucide-react';
+import { Check, MapPin, Phone } from 'lucide-react';
 import { getPageBySlugKey } from '@/lib/seo-store';
 import { SITE_CONFIG, safeJsonLd } from '@/lib/site-config';
 import { resolveSiteUrl } from '@/lib/server-url';
@@ -101,7 +101,7 @@ export default async function SeoLandingPage({ params }: SlugPageProps) {
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Bengaluru Areas & Services',
+        name: 'Areas & Services',
         item: `${siteUrl}/locations`,
       },
       {
@@ -146,9 +146,9 @@ export default async function SeoLandingPage({ params }: SlugPageProps) {
         />
       )}
 
-      {/* Breadcrumb + Hero Header */}
-      <section className="border-b border-slate-200 py-12 lg:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      {/* Compact Clean Header */}
+      <section className="border-b border-slate-200 py-10 lg:py-14">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           <nav
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-2 text-xs text-slate-500"
@@ -161,115 +161,65 @@ export default async function SeoLandingPage({ params }: SlugPageProps) {
               {page.cluster}
             </Link>
             <span aria-hidden="true">/</span>
-            <span className="text-slate-800 font-medium">{page.primaryKeyword}</span>
+            <span className="text-slate-800">{page.primaryKeyword}</span>
           </nav>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-8 space-y-5">
-              <p className="text-xs font-medium text-blue-700">
-                {page.areaFocus} · {SITE_CONFIG.businessName} · Updated {page.lastModified}
-              </p>
-              <h1 className="font-display font-bold tracking-tight text-slate-950 text-balance text-[clamp(2rem,3.8vw,3.25rem)] leading-[1.09]">
-                {page.h1}
-              </h1>
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
-                {page.heroSummary}
-              </p>
+          <h1 className="font-display font-bold tracking-tight text-slate-950 text-balance text-[clamp(1.85rem,3.4vw,2.85rem)] leading-[1.12] max-w-3xl">
+            {page.h1}
+          </h1>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <a
-                  href="#page-enquiry"
-                  className="min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors whitespace-nowrap shrink-0"
-                >
-                  <span>Request Written Quote</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-                <a
-                  href={`tel:${SITE_CONFIG.phoneHref}`}
-                  className="min-h-[46px] inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-slate-800 hover:text-blue-700 whitespace-nowrap shrink-0"
-                >
-                  <Phone className="w-4 h-4" />
-                  <span>Call {SITE_CONFIG.phoneDisplay}</span>
-                </a>
-              </div>
-            </div>
+          <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
+            {page.heroSummary}
+          </p>
 
-            {/* Key Facts Summary Panel */}
-            <aside className="lg:col-span-4 bg-slate-50 border border-slate-200 rounded-lg p-6 space-y-4">
-              <h2 className="font-display text-base font-semibold text-slate-950">
-                Project Snapshot
-              </h2>
-              <dl className="divide-y divide-slate-200 text-sm">
-                <div className="py-2.5 flex items-center justify-between gap-4">
-                  <dt className="text-slate-500">Typical Investment</dt>
-                  <dd className="font-mono font-semibold text-slate-950 tabular-nums text-right">
-                    {page.priceRange}
-                  </dd>
-                </div>
-                <div className="py-2.5 flex items-center justify-between gap-4">
-                  <dt className="text-slate-500">Delivery Window</dt>
-                  <dd className="font-medium text-slate-950 tabular-nums text-right">
-                    {page.timeline}
-                  </dd>
-                </div>
-                <div className="py-2.5 flex items-center justify-between gap-4">
-                  <dt className="text-slate-500">Service Focus</dt>
-                  <dd className="font-medium text-slate-950 text-right">
-                    {page.areaFocus}
-                  </dd>
-                </div>
-                <div className="py-2.5 flex items-center justify-between gap-4">
-                  <dt className="text-slate-500">Local Studio</dt>
-                  <dd className="font-medium text-slate-950 text-right">
-                    Shivajinagar, 560001
-                  </dd>
-                </div>
-              </dl>
-            </aside>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-500 pt-1 tabular-nums">
+            <span className="font-medium text-slate-900">{page.priceRange}</span>
+            <span aria-hidden="true">·</span>
+            <span>{page.timeline}</span>
+            <span aria-hidden="true">·</span>
+            <span>{page.areaFocus}</span>
           </div>
         </div>
       </section>
 
-      {/* Main Content + Sticky Enquiry Sidebar */}
-      <section className="py-14 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Editorial Long-Form SEO Content */}
-          <div className="lg:col-span-7 space-y-12">
-            {/* Key Deliverables */}
-            <div className="space-y-4">
-              <h2 className="font-display text-2xl font-bold text-slate-950">
-                Core Deliverables for {page.primaryKeyword}
+      {/* Main Content + Compact Enquiry Form */}
+      <section className="py-12 lg:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-7 space-y-10">
+            {/* Deliverables */}
+            <div className="space-y-3">
+              <h2 className="font-display text-xl font-bold text-slate-950">
+                What’s Included
               </h2>
-              <ul className="space-y-3 text-sm sm:text-base text-slate-700">
+              <ul className="space-y-2.5 text-sm text-slate-700">
                 {page.deliverables.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <Check className="w-4 h-4 text-blue-700 shrink-0 mt-1" />
+                  <li key={item} className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Structured H2 / H3 Sections */}
+            {/* Concise H2 / H3 Editorial Copy */}
             {page.sections.map((section) => (
-              <div key={section.h2} className="space-y-4 pt-6 border-t border-slate-200">
-                <h2 className="font-display text-2xl font-bold text-slate-950">
+              <div key={section.h2} className="space-y-3.5 pt-6 border-t border-slate-200">
+                <h2 className="font-display text-xl font-bold text-slate-950">
                   {section.h2}
                 </h2>
                 {section.paragraphs.map((p) => (
                   <p
-                    key={p.slice(0, 48)}
-                    className="text-sm sm:text-base text-slate-600 leading-relaxed"
+                    key={p.slice(0, 40)}
+                    className="text-sm text-slate-600 leading-relaxed"
                   >
                     {p}
                   </p>
                 ))}
-
                 {section.subpoints && section.subpoints.length > 0 && (
-                  <div className="space-y-5 pt-3">
+                  <div className="space-y-4 pt-2">
                     {section.subpoints.map((sub) => (
-                      <div key={sub.h3} className="space-y-1.5">
-                        <h3 className="font-display text-lg font-semibold text-slate-950">
+                      <div key={sub.h3} className="space-y-1">
+                        <h3 className="font-display text-base font-semibold text-slate-950">
                           {sub.h3}
                         </h3>
                         <p className="text-sm text-slate-600 leading-relaxed">
@@ -282,53 +232,37 @@ export default async function SeoLandingPage({ params }: SlugPageProps) {
               </div>
             ))}
 
-            {/* Related Search Topics (Clean unboxed metadata, zero pills) */}
-            <div className="pt-6 border-t border-slate-200 space-y-2.5">
-              <h2 className="font-display text-lg font-semibold text-slate-950">
-                Related Local Searches Covered by This Service
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                {page.relatedKeywords.join(' · ')}
-              </p>
-            </div>
-
-            {/* FAQ Section */}
+            {/* Short FAQs */}
             {page.faqs.length > 0 && (
-              <div className="pt-6 border-t border-slate-200 space-y-5">
-                <h2 className="font-display text-2xl font-bold text-slate-950">
-                  Frequently Asked Questions
+              <div className="pt-6 border-t border-slate-200 space-y-4">
+                <h2 className="font-display text-xl font-bold text-slate-950">
+                  Common Questions
                 </h2>
                 <SeoFaqAccordion faqs={page.faqs} />
               </div>
             )}
 
-            {/* Internal Linking Section */}
-            <div className="pt-6 border-t border-slate-200 space-y-4">
-              <h2 className="font-display text-xl font-bold text-slate-950">
-                Explore Related Shivajinagar &amp; Bengaluru Web Services
+            {/* Clean Internal Links */}
+            <div className="pt-6 border-t border-slate-200 space-y-3">
+              <h2 className="font-display text-base font-semibold text-slate-950">
+                Related Shivajinagar &amp; Bengaluru Services
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
                 {page.internalLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="group p-4 border border-slate-200 rounded-lg hover:border-blue-700 transition-colors flex items-start justify-between gap-3"
+                    className="text-slate-700 hover:text-blue-700 hover:underline underline-offset-4 py-0.5 transition-colors"
                   >
-                    <div className="space-y-1">
-                      <p className="text-sm font-semibold text-slate-950 group-hover:text-blue-700 transition-colors">
-                        {link.anchorText}
-                      </p>
-                      <p className="text-xs text-slate-500">{link.context}</p>
-                    </div>
-                    <ArrowUpRight className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-blue-700 mt-0.5" />
+                    {link.anchorText}
                   </Link>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Right Column: Conversion Form & Shivajinagar NAP */}
-          <div id="page-enquiry" className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+          {/* Right Sidebar Enquiry */}
+          <div id="page-enquiry" className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
             <EnquiryForm
               sourceSlug={page.slug}
               defaultArea={page.areaFocus}
@@ -336,18 +270,17 @@ export default async function SeoLandingPage({ params }: SlugPageProps) {
               compact
             />
 
-            <div className="bg-slate-50 border border-slate-200 rounded-lg p-5 space-y-3 text-sm text-slate-600">
-              <p className="font-display font-semibold text-slate-950">
-                Visit {SITE_CONFIG.businessName} in Shivajinagar
-              </p>
-              <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
+            <div className="px-1 space-y-1.5 text-xs text-slate-500">
+              <p className="flex items-start gap-2">
+                <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
                 <span>{SITE_CONFIG.address.full}</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Clock className="w-4 h-4 text-blue-700 shrink-0" />
-                <span>{SITE_CONFIG.hours}</span>
-              </div>
+              </p>
+              <p className="flex items-center gap-2">
+                <Phone className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                <a href={`tel:${SITE_CONFIG.phoneHref}`} className="text-slate-700 hover:text-blue-700">
+                  {SITE_CONFIG.phoneDisplay}
+                </a>
+              </p>
             </div>
           </div>
         </div>

@@ -2673,58 +2673,29 @@ function buildMetaDescription(seed: RawSlugSeed): string {
 function buildSections(seed: RawSlugSeed): SeoSectionBlock[] {
   return [
     {
-      h2: `Why Local Businesses Choose Us for ${seed.primaryKeyword}`,
+      h2: `How We Approach ${seed.primaryKeyword}`,
       paragraphs: [
-        seed.localHook,
-        `${seed.valueAngle} Operating from our studio on Lady Curzon Road near Shivaji Circle and Commercial Street, ${SITE_CONFIG.businessName} works directly with ${seed.audience} to turn everyday Google searches into real phone calls, WhatsApp messages, and store visits.`,
+        `${seed.localHook} ${seed.valueAngle}`,
       ],
       subpoints: [
         {
-          h3: `Built for ${seed.areaFocus} Search Intent`,
-          detail: `Every page, heading, internal link, and structured schema block is engineered around how Bengaluru buyers actually search on mobile—putting your brand ahead of slow generic templates and crowded listing directories.`,
+          h3: `Tailored for ${seed.areaFocus}`,
+          detail: `Structured around real Bengaluru buyer searches with clean LocalBusiness schema and Google Maps alignment.`,
         },
         {
-          h3: 'Engineered for Speed and Mobile Conversion',
-          detail: `Your visitors browse on 4G and 5G phones while commuting or comparing options nearby. We keep page payloads lean, typography crisp, and WhatsApp or click-to-call actions effortlessly reachable.`,
+          h3: 'Fast on Mobile & Built to Convert',
+          detail: `Lightweight pages that load quickly on mobile data, with clear tap-to-call and WhatsApp enquiry paths.`,
         },
         {
-          h3: 'Transparent INR Pricing & Direct Local Support',
-          detail: `Typical engagements for ${seed.primaryKeyword.toLowerCase()} range between ${seed.priceRange} with delivery in ${seed.timeline}. You own your domain, source files, and analytics accounts completely.`,
+          h3: 'Clear INR Pricing & Full Ownership',
+          detail: `Typical scope runs ${seed.priceRange} with delivery in ${seed.timeline}. Your domain and code stay 100% yours.`,
         },
       ],
     },
     {
-      h2: `What Is Included in Our ${seed.pageName} Package`,
+      h2: `Simple 3-Step Process for ${seed.areaFocus} Clients`,
       paragraphs: [
-        `Rather than handing over an empty shell that needs paid add-ons every month, we ship a complete, launch-ready digital asset tailored for ${seed.audience}. Every deliverable below is included and verified before go-live:`,
-      ],
-      subpoints: seed.deliverables.map((item, idx) => ({
-        h3: `0${idx + 1}. ${item.split(' ').slice(0, 6).join(' ')}`,
-        detail: item,
-      })),
-    },
-    {
-      h2: `Our 4-Step Process for Clients in ${seed.areaFocus}`,
-      paragraphs: [
-        `We keep projects predictable so you never lose weeks chasing updates. From initial discovery in Shivajinagar to Google Search Console indexing, every milestone has a clear sign-off date.`,
-      ],
-      subpoints: [
-        {
-          h3: 'Step 1: Local Discovery & Competitor Benchmark',
-          detail: `We review your business model, audit top-ranking competitors in ${seed.areaFocus}, and map the exact pages and keywords that drive buyer enquiries.`,
-        },
-        {
-          h3: 'Step 2: Mobile-First Architecture & Natural Copywriting',
-          detail: `We design clean wireframes and write natural, persuasive copy tailored to Bengaluru customers—zero filler text or awkward keyword stuffing.`,
-        },
-        {
-          h3: 'Step 3: Clean Engineering, Schema & Speed QA',
-          detail: `We build your site on modern web architecture, configure LocalBusiness JSON-LD schema, compress every asset, and verify mobile touch targets across devices.`,
-        },
-        {
-          h3: 'Step 4: Launch, Sitemap Submission & Lead Tracking',
-          detail: `We connect your domain, submit your dynamic sitemap to Google, test every enquiry form and WhatsApp trigger, and train your team on effortless updates.`,
-        },
+        `Meet us at our Lady Curzon Road studio in Shivajinagar or connect on a quick call. We map your pages, share a live mobile preview for feedback, and launch with Google Search Console and sitemap indexing ready.`,
       ],
     },
   ];
@@ -2737,23 +2708,19 @@ function buildFaqs(seed: RawSlugSeed): SeoFaq[] {
   }
   list.push(
     {
-      question: `How much does ${seed.primaryKeyword.toLowerCase()} typically cost?`,
-      answer: `Most projects in ${seed.areaFocus} fall within ${seed.priceRange}, depending on page count, custom features, and e-commerce or booking requirements. We share a clear fixed-scope written proposal before starting.`,
+      question: `How much does ${seed.primaryKeyword.toLowerCase()} cost?`,
+      answer: `Most projects fall between ${seed.priceRange}, depending on pages and features. We share a clear fixed quote before starting.`,
     },
     {
-      question: `How long will it take to launch my project?`,
-      answer: `Standard turnaround for ${seed.pageName.toLowerCase()} is ${seed.timeline} once we finalize your scope, business photos, and core service details.`,
+      question: `How long does delivery take?`,
+      answer: `Standard launch time is ${seed.timeline} once your content and scope are confirmed.`,
     },
     {
-      question: `Will my website be optimized to rank in Shivajinagar and nearby Bengaluru areas?`,
-      answer: `Yes. Every website we deliver includes unique meta titles and descriptions, clean H1–H3 heading hierarchy, mobile speed optimization, LocalBusiness schema pinned to Bengaluru, XML sitemaps, and guidance to align your Google Business Profile.`,
-    },
-    {
-      question: `Can I meet the ${SITE_CONFIG.businessName} team in person in Shivajinagar?`,
-      answer: `Absolutely. Visit our studio at Lady Curzon Road near Shivaji Circle and Commercial Street, or schedule a quick on-site visit anywhere in central Bengaluru.`,
+      question: `Is local SEO for Shivajinagar and Bengaluru included?`,
+      answer: `Yes. Every build includes clean metadata, fast mobile performance, local schema, and XML sitemap setup.`,
     }
   );
-  return list.slice(0, 4);
+  return list.slice(0, 3);
 }
 
 function buildInternalLinks(index: number, allSeeds: RawSlugSeed[]): InternalLinkItem[] {
@@ -2771,43 +2738,35 @@ function buildInternalLinks(index: number, allSeeds: RawSlugSeed[]): InternalLin
     });
   };
 
-  // Always link back to at least 2 of the top 3 Shivajinagar pillar pages (if not self)
-  addSeedLink(allSeeds[0], 'Core Shivajinagar development pillar');
-  addSeedLink(allSeeds[1], 'Flagship web design company page');
+  addSeedLink(allSeeds[0], 'Core Shivajinagar');
+  addSeedLink(allSeeds[1], 'Web Design');
   if (links.length < 2) {
-    addSeedLink(allSeeds[2], 'Full-stack web development overview');
+    addSeedLink(allSeeds[2], 'Development');
   }
 
-  // Link to 3 same-cluster neighbors (deterministic ring around index)
   const sameCluster = allSeeds.filter(
     (s) => s.cluster === current.cluster && s.slugKey !== current.slugKey
   );
   for (let offset = 0; offset < Math.min(3, sameCluster.length); offset++) {
     const pick = sameCluster[(index + offset) % sameCluster.length];
-    addSeedLink(pick, `Related ${current.cluster} guide`);
+    addSeedLink(pick, current.cluster);
   }
 
-  // Link to 2 cross-cluster complementary pages (e.g., Local SEO + Pricing)
   const crossCluster = allSeeds.filter((s) => s.cluster !== current.cluster);
   if (crossCluster.length > 0) {
     addSeedLink(
       crossCluster[(index * 7 + 3) % crossCluster.length],
-      'Complementary Bengaluru growth service'
-    );
-    addSeedLink(
-      crossCluster[(index * 13 + 11) % crossCluster.length],
-      'Related local SEO & web solution'
+      'Bengaluru Growth'
     );
   }
 
-  // Always include core site hub link
   links.push({
     href: '/locations',
-    anchorText: 'Browse All Shivajinagar & Bengaluru Service Areas',
-    context: 'Full local SEO directory',
+    anchorText: 'All Shivajinagar & Bengaluru Areas',
+    context: 'Directory',
   });
 
-  return links.slice(0, 8);
+  return links.slice(0, 6);
 }
 
 export const SEO_100_PAGES: SeoPageRecord[] = RAW_100_SLUGS.map((seed, idx) => ({
@@ -2822,8 +2781,8 @@ export const SEO_100_PAGES: SeoPageRecord[] = RAW_100_SLUGS.map((seed, idx) => (
   relatedKeywords: seed.relatedKeywords,
   metaTitle: `${seed.primaryKeyword} | ${SITE_CONFIG.businessName}`,
   metaDescription: buildMetaDescription(seed),
-  h1: `${seed.primaryKeyword} — Built to Rank & Convert Local Clients`,
-  heroSummary: `${seed.localHook} ${seed.valueAngle}`,
+  h1: seed.primaryKeyword,
+  heroSummary: seed.valueAngle,
   areaFocus: seed.areaFocus,
   priceRange: seed.priceRange,
   timeline: seed.timeline,
@@ -2831,8 +2790,8 @@ export const SEO_100_PAGES: SeoPageRecord[] = RAW_100_SLUGS.map((seed, idx) => (
   sections: buildSections(seed),
   faqs: buildFaqs(seed),
   internalLinks: buildInternalLinks(idx, RAW_100_SLUGS),
-  ctaHeadline: `Ready to rank higher for ${seed.primaryKeyword}?`,
-  ctaSubtext: `Speak directly with our Shivajinagar web engineering team for a free 15-minute review and written INR estimate.`,
+  ctaHeadline: `Get a quote for ${seed.primaryKeyword}`,
+  ctaSubtext: `Speak directly with our Shivajinagar team for a clear INR estimate.`,
   status: 'live',
   indexing: 'indexable',
   lastModified: LAUNCH_DATE,
