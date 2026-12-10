@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: `Shivajinagar Bengaluru Web Design Areas | ${SITE_CONFIG.businessName}`,
     description:
-      'Browse all 100 dedicated website design, web development, local SEO, and Bengaluru industry pages serving Shivajinagar, Commercial Street, and central Bengaluru.',
+      'Browse all 120 dedicated website design, web development, local SEO, and Bengaluru industry pages serving Shivajinagar, Commercial Street, and central Bengaluru.',
     alternates: { canonical: `${siteUrl}/locations` },
   };
 }

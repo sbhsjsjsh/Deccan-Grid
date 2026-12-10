@@ -69,7 +69,7 @@ export default function SiteFooter() {
               </li>
               <li>
                 <Link href="/locations" className="text-slate-400 hover:text-white transition-colors">
-                  All 100 Bengaluru SEO Pages
+                  All 120 Bengaluru SEO Pages
                 </Link>
               </li>
               <li>

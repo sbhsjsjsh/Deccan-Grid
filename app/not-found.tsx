@@ -10,7 +10,7 @@ export default function NotFound() {
           This page could not be found
         </h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-          The page you are looking for may have moved or been saved as a draft. Explore our Shivajinagar web design services or browse all 100 Bengaluru local SEO guides.
+          The page you are looking for may have moved or been saved as a draft. Explore our Shivajinagar web design services or browse all 120 Bengaluru local SEO guides.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
           <Link
@@ -24,7 +24,7 @@ export default function NotFound() {
             href="/locations"
             className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-slate-800 border border-slate-300 hover:border-slate-900 rounded-md"
           >
-            <span>Browse All 100 SEO Pages</span>
+            <span>Browse All 120 SEO Pages</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

@@ -375,7 +375,7 @@ export default function HomePage() {
                 href="/locations"
                 className="text-xs font-medium text-blue-700 hover:text-blue-800 inline-flex items-center gap-1"
               >
-                <span>Browse all 100 Bengaluru SEO guides</span>
+                <span>Browse all 120 Bengaluru SEO guides</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
