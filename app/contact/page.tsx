@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { MapPin, Phone, Mail, Clock } from 'lucide-react';
+import { MapPin, Clock } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { resolveSiteUrl } from '@/lib/server-url';
 import EnquiryForm from '@/components/EnquiryForm';
@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: `Contact Website Designer Shivajinagar | ${SITE_CONFIG.businessName}`,
     description:
-      'Contact DeccanGrid Studio on Lady Curzon Road, Shivajinagar, Bengaluru for a free website design quote or local SEO audit.',
+      'Contact DeccanGrid Studio in Shivajinagar, Bengaluru for a free website design quote or local SEO audit.',
     alternates: { canonical: `${siteUrl}/contact` },
   };
 }
@@ -26,25 +26,13 @@ export default function ContactPage() {
             Start your website or SEO project
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Tell us a little about your business and we will reply within 4 business hours with a clear INR quote.
+            Share a few details about your business using the form and we will follow up with a clear, fixed-scope INR quote.
           </p>
 
           <div className="pt-4 border-t border-slate-200 space-y-3 text-sm text-slate-600">
             <p className="flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-1" />
-              <span>{SITE_CONFIG.address.full}</span>
-            </p>
-            <p className="flex items-center gap-2.5">
-              <Phone className="w-4 h-4 text-slate-400 shrink-0" />
-              <a href={`tel:${SITE_CONFIG.phoneHref}`} className="font-medium text-slate-900 hover:text-blue-700">
-                {SITE_CONFIG.phoneDisplay}
-              </a>
-            </p>
-            <p className="flex items-center gap-2.5">
-              <Mail className="w-4 h-4 text-slate-400 shrink-0" />
-              <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-blue-700">
-                {SITE_CONFIG.email}
-              </a>
+              <span>Serving {SITE_CONFIG.address.full} &amp; Central Bengaluru</span>
             </p>
             <p className="flex items-center gap-2.5">
               <Clock className="w-4 h-4 text-slate-400 shrink-0" />

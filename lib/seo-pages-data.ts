@@ -45,23 +45,23 @@ const RAW_100_SLUGS: RawSlugSeed[] = [
       'website maker near shivaji circle',
     ],
     cluster: 'Core Shivajinagar',
-    areaFocus: 'Shivajinagar & Lady Curzon Road',
+    areaFocus: 'Shivajinagar, Bengaluru',
     audience: 'retailers, clinics, wholesalers, and service businesses around Shivajinagar',
     localHook:
-      'From heritage showrooms near Russell Market to medical clinics on Lady Curzon Road, customers search Google on their phones before stepping into your store.',
+      'From heritage showrooms near Russell Market to medical clinics around Shivajinagar, customers search Google on their phones before stepping into your store.',
     valueAngle:
-      'Fast, clean-coded websites built right in Shivajinagar so you can meet your developer face to face, review prototypes in person, and rank above national directories.',
+      'Fast, clean-coded websites built for Shivajinagar businesses so you get responsive support, clear previews, and stronger Google visibility.',
     priceRange: '₹18,000 – ₹65,000',
     timeline: '7 – 14 business days',
     deliverables: [
       'Custom responsive Next.js or WordPress architecture tuned for 4G mobile speeds',
       'LocalBusiness Schema markup pinned to Shivajinagar, Bengaluru 560001',
-      'Direct WhatsApp enquiry routing, tap-to-call buttons, and Google Maps embed',
+      'Clean enquiry forms, click-to-call support, and Google Maps embed',
       'On-page SEO copywriting written for Bengaluru buyers',
     ],
-    customFaqQ: 'Can we meet your website developer in Shivajinagar before finalizing the project?',
+    customFaqQ: 'Do you work directly with local businesses across Shivajinagar?',
     customFaqA:
-      'Yes. Our studio is on Lady Curzon Road near Shivaji Circle. We regularly meet business owners from Commercial Street, Tasker Town, and Infantry Road in person or visit your store to photograph your work and plan the layout.',
+      'Yes. We work directly with shops, clinics, and companies across Shivajinagar, Commercial Street, Tasker Town, and Infantry Road to plan, design, and launch fast SEO-ready websites.',
   },
   {
     slugKey: 'website-design-company-shivajinagar',
@@ -141,7 +141,7 @@ const RAW_100_SLUGS: RawSlugSeed[] = [
     priceRange: '₹15,000 – ₹55,000',
     timeline: '7 – 12 business days',
     deliverables: [
-      'In-person discovery session at our Lady Curzon Road studio or your location',
+      'Direct local discovery call or consultation tailored to your business',
       'Mobile-first layouts tested across popular Android and iOS devices',
       'Clear service pages structured to capture nearby Google searches',
       'Training walkthrough so you own your domain, hosting, and edits',
@@ -793,13 +793,13 @@ const RAW_100_SLUGS: RawSlugSeed[] = [
     areaFocus: 'Lady Curzon Road, Shivajinagar 560001',
     audience: 'clinics, diagnostic labs, pharmacies, offices, and commercial establishments on Lady Curzon Road',
     localHook:
-      'Our studio is located right on Lady Curzon Road—giving neighboring clinics, labs, and offices same-day in-person collaboration.',
+      'Clinics, diagnostic labs, pharmacies, and offices along Lady Curzon Road rely on clear local Google search visibility every day.',
     valueAngle:
-      'Zero-friction web design and local SEO built by neighbors who know Lady Curzon Road and Shivajinagar inside out.',
+      'Clean web design and local SEO built specifically for Lady Curzon Road and Shivajinagar businesses.',
     priceRange: '₹16,000 – ₹55,000',
     timeline: '7 – 12 business days',
     deliverables: [
-      'Same-street consultation and rapid prototype reviews',
+      'Direct consultation and fast mobile prototype reviews',
       'Appointment, test-booking, or business enquiry workflows',
       'Hyper-local schema and Google Maps alignment for 560001',
       'Fast mobile pages engineered for patients and local clients',
@@ -2569,16 +2569,16 @@ const RAW_100_SLUGS: RawSlugSeed[] = [
     areaFocus: 'Shivajinagar & Pan-Bengaluru',
     audience: 'buyers who prefer clear, bundled packages with deliverables stated upfront',
     localHook:
-      'Compare our three fixed-scope packages—Starter Local Site, Growth SEO Site, and Full E-Commerce Store—without sitting through endless sales calls.',
+      'Skip confusing multi-tier agency quotes and hidden add-ons. We offer one straightforward all-in-one ₹9,999 website plan with every deliverable stated upfront.',
     valueAngle:
-      'Predictable fixed-price bundles covering UI design, responsive development, copy refinement, technical SEO, and launch support.',
-    priceRange: '₹15,000 / ₹32,000 / ₹58,000+',
-    timeline: '7 – 21 business days depending on package',
+      'One predictable ₹9,999 plan covering custom mobile design, responsive development, local Shivajinagar SEO, and launch setup.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
     deliverables: [
-      'Clear deliverable checklist and page counts stated upfront',
-      'On-page SEO, sitemap, robots.txt, and Google Analytics included in all tiers',
+      'Up to 5 clean mobile-friendly business pages for ₹9,999',
+      'On-page SEO, sitemap, robots.txt, and Search Console included',
       'Responsive desktop + mobile QA across major browsers',
-      'Dedicated onboarding and post-launch support window',
+      '100% ownership of your domain and website code',
     ],
   },
   {
@@ -2670,7 +2670,16 @@ function buildMetaDescription(seed: RawSlugSeed): string {
   return `${seed.primaryKeyword} by ${SITE_CONFIG.businessName}, Shivajinagar Bengaluru. Fast, mobile-first web design & local SEO built to convert. Request a quote.`;
 }
 
+const SINGLE_PLAN_PRICE = '₹9,999';
+
+function resolvePlanPrice(seed: RawSlugSeed): string {
+  return seed.slugKey === 'free-website-seo-audit-shivajinagar'
+    ? 'Free Audit · ₹9,999 Plan'
+    : SINGLE_PLAN_PRICE;
+}
+
 function buildSections(seed: RawSlugSeed): SeoSectionBlock[] {
+  const planPrice = resolvePlanPrice(seed);
   return [
     {
       h2: `How We Approach ${seed.primaryKeyword}`,
@@ -2684,24 +2693,25 @@ function buildSections(seed: RawSlugSeed): SeoSectionBlock[] {
         },
         {
           h3: 'Fast on Mobile & Built to Convert',
-          detail: `Lightweight pages that load quickly on mobile data, with clear tap-to-call and WhatsApp enquiry paths.`,
+          detail: `Lightweight pages that load quickly on mobile data, with clear direct enquiry paths.`,
         },
         {
-          h3: 'Clear INR Pricing & Full Ownership',
-          detail: `Typical scope runs ${seed.priceRange} with delivery in ${seed.timeline}. Your domain and code stay 100% yours.`,
+          h3: 'Simple ₹9,999 Pricing & Full Ownership',
+          detail: `Covered under our transparent ${planPrice} plan with launch in ${seed.timeline}. Your domain and code stay 100% yours.`,
         },
       ],
     },
     {
       h2: `Simple 3-Step Process for ${seed.areaFocus} Clients`,
       paragraphs: [
-        `Meet us at our Lady Curzon Road studio in Shivajinagar or connect on a quick call. We map your pages, share a live mobile preview for feedback, and launch with Google Search Console and sitemap indexing ready.`,
+        `Send your requirements through the enquiry form. We map your pages, share a live mobile preview for feedback, and launch with Google Search Console and sitemap indexing ready.`,
       ],
     },
   ];
 }
 
 function buildFaqs(seed: RawSlugSeed): SeoFaq[] {
+  const planPrice = resolvePlanPrice(seed);
   const list: SeoFaq[] = [];
   if (seed.customFaqQ && seed.customFaqA) {
     list.push({ question: seed.customFaqQ, answer: seed.customFaqA });
@@ -2709,7 +2719,7 @@ function buildFaqs(seed: RawSlugSeed): SeoFaq[] {
   list.push(
     {
       question: `How much does ${seed.primaryKeyword.toLowerCase()} cost?`,
-      answer: `Most projects fall between ${seed.priceRange}, depending on pages and features. We share a clear fixed quote before starting.`,
+      answer: `Our all-in-one website plan is a simple flat ${planPrice} with no hidden charges or confusing tiers.`,
     },
     {
       question: `How long does delivery take?`,
@@ -2784,14 +2794,14 @@ export const SEO_100_PAGES: SeoPageRecord[] = RAW_100_SLUGS.map((seed, idx) => (
   h1: seed.primaryKeyword,
   heroSummary: seed.valueAngle,
   areaFocus: seed.areaFocus,
-  priceRange: seed.priceRange,
+  priceRange: resolvePlanPrice(seed),
   timeline: seed.timeline,
   deliverables: seed.deliverables,
   sections: buildSections(seed),
   faqs: buildFaqs(seed),
   internalLinks: buildInternalLinks(idx, RAW_100_SLUGS),
-  ctaHeadline: `Get a quote for ${seed.primaryKeyword}`,
-  ctaSubtext: `Speak directly with our Shivajinagar team for a clear INR estimate.`,
+  ctaHeadline: `Get started with ${seed.primaryKeyword} for ₹9,999`,
+  ctaSubtext: `Send a quick enquiry for our all-in-one ₹9,999 Shivajinagar website plan.`,
   status: 'live',
   indexing: 'indexable',
   lastModified: LAUNCH_DATE,
@@ -2815,25 +2825,25 @@ export const CORE_WEBSITE_PAGES: SeoPageRecord[] = [
       'Website Development Company Bengaluru',
     ],
     metaTitle: `Website Developer in Shivajinagar | ${SITE_CONFIG.businessName}`,
-    metaDescription: `Top-rated website developer & web design company in Shivajinagar, Bengaluru. We build fast, SEO-friendly websites for Commercial Street, Infantry Road & Bengaluru businesses.`,
-    h1: 'Website Design & Local SEO Engineered in Shivajinagar, Bengaluru',
+    metaDescription: `Get a complete, mobile-friendly, SEO-ready business website in Shivajinagar, Bengaluru for ₹9,999. Built to rank on Google and bring daily local enquiries.`,
+    h1: 'Complete business website for ₹9,999 — built to rank in Shivajinagar',
     heroSummary:
-      'We design fast, conversion-focused websites and local search engines for Shivajinagar, Commercial Street, Infantry Road, and Bengaluru businesses that want to rank #1 and turn searchers into daily enquiries.',
+      'Take your shop, clinic, office, or local brand online with a fast, mobile-friendly website engineered to show up on Google across Shivajinagar, Commercial Street, and Bengaluru.',
     areaFocus: 'Shivajinagar, Bengaluru 560001',
-    priceRange: '₹15,000 – ₹1,80,000',
-    timeline: '7 – 21 business days',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
     deliverables: [
-      'Custom responsive website design & Next.js / WordPress engineering',
+      'Complete 5-page mobile-friendly business website for ₹9,999',
       'Hyper-local Shivajinagar & Bengaluru SEO architecture',
-      'Google Business Profile optimization & WhatsApp lead capture',
-      'Full technical schema, dynamic sitemap, and analytics setup',
+      'Direct customer enquiry form & Google Maps alignment',
+      'Full technical schema, dynamic sitemap, and Search Console setup',
     ],
     sections: [
       {
         h2: 'Web Design & Local SEO Built for Shivajinagar Businesses',
         paragraphs: [
-          'Located on Lady Curzon Road near Shivaji Circle and Commercial Street, DeccanGrid Studio partners with retailers, clinics, restaurants, real estate firms, and B2B traders across Bengaluru.',
-          'Every website we launch is engineered from first principles for Core Web Vitals speed, local Google Maps alignment, and immediate phone or WhatsApp enquiries.',
+          'Serving Shivajinagar, Commercial Street, and central Bengaluru, DeccanGrid Studio partners with retailers, clinics, restaurants, real estate firms, and B2B traders.',
+          'Every website we launch is engineered from first principles for mobile speed, local Google Maps alignment, and direct client enquiries.',
         ],
       },
     ],
@@ -2860,8 +2870,8 @@ export const CORE_WEBSITE_PAGES: SeoPageRecord[] = [
         context: 'Core services hub',
       },
     ],
-    ctaHeadline: 'Turn local Shivajinagar searches into booked clients',
-    ctaSubtext: 'Visit our Lady Curzon Road studio or request a free website & SEO review today.',
+    ctaHeadline: 'Turn local Shivajinagar searches into enquiries',
+    ctaSubtext: 'Request a free website quote and local SEO review today.',
     status: 'live',
     indexing: 'indexable',
     lastModified: LAUNCH_DATE,
@@ -2887,8 +2897,8 @@ export const CORE_WEBSITE_PAGES: SeoPageRecord[] = [
     heroSummary:
       'Focused digital services built to deliver measurable enquiries for Bengaluru shops, clinics, offices, and growing D2C brands.',
     areaFocus: 'Shivajinagar & Bengaluru',
-    priceRange: '₹15,000 – ₹1,80,000',
-    timeline: '7 – 28 business days',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
     deliverables: [
       'Business & Corporate Websites',
       'Shopify, WooCommerce & Custom E-Commerce Stores',
@@ -2943,17 +2953,17 @@ export const CORE_WEBSITE_PAGES: SeoPageRecord[] = [
       'Local web agency portfolio',
     ],
     metaTitle: `Website Design Portfolio Bengaluru | ${SITE_CONFIG.businessName}`,
-    metaDescription: `See verified website design and local SEO results delivered for Commercial Street boutiques, Bengaluru clinics, and central Bengaluru hospitality brands by ${SITE_CONFIG.businessName}.`,
-    h1: 'Verified Website & Local SEO Results Across Bengaluru',
+    metaDescription: `Explore website design and local SEO solutions for Commercial Street boutiques, Bengaluru clinics, restaurants, and local businesses by ${SITE_CONFIG.businessName}.`,
+    h1: 'Website Solutions Built for Bengaluru Businesses',
     heroSummary:
-      'Real commercial outcomes for retail showrooms, healthcare practices, and neighborhood eateries built by our Shivajinagar studio.',
+      'Clean, fast digital storefronts, booking websites, and local SEO solutions tailored for Shivajinagar and central Bengaluru industries.',
     areaFocus: 'Commercial Street, Infantry Road & Central Bengaluru',
-    priceRange: 'Custom scope',
-    timeline: 'Verified 90–180 day client metrics',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
     deliverables: [
-      'Commercial Street Ethnic Boutique E-Commerce (+184% WhatsApp & web orders in 5 months)',
-      'Tasker Town Multi-Specialty Clinic Portal (+142% direct online appointments in 4 months)',
-      'Central Bengaluru Roastery & Bistro Site (2.1x direct catering enquiries in 90 days)',
+      'Commercial Street Boutique & Showroom Storefronts',
+      'Restaurant, Cafe & Bakery Mobile Menu Websites',
+      'Clinic, Corporate & Wholesale Digital Catalogs',
     ],
     sections: [
       {
@@ -3008,7 +3018,7 @@ export const CORE_WEBSITE_PAGES: SeoPageRecord[] = [
     heroSummary:
       'Explore every neighborhood, web technology, local SEO service, and Bengaluru business vertical we serve from our Shivajinagar studio.',
     areaFocus: 'Shivajinagar & All Central Bengaluru Neighborhoods',
-    priceRange: '₹15,000 – ₹1,80,000',
+    priceRange: '₹9,999',
     timeline: 'Live directory',
     deliverables: [
       '15 Core Shivajinagar Web Design & Development Pages',
@@ -3060,28 +3070,28 @@ export const CORE_WEBSITE_PAGES: SeoPageRecord[] = [
     primaryKeyword: 'About Website Design Company Shivajinagar',
     relatedKeywords: [
       'DeccanGrid Studio Shivajinagar',
-      'Lady Curzon Road Web Agency',
+      'Shivajinagar Web Design Agency',
       'Local Bengaluru Web Engineers',
       'Trusted SEO Agency Shivajinagar',
     ],
     metaTitle: `About Website Design Company Shivajinagar | ${SITE_CONFIG.businessName}`,
-    metaDescription: `Meet ${SITE_CONFIG.businessName} on Lady Curzon Road, Shivajinagar, Bengaluru—senior web designers, full-stack engineers, and local SEO specialists since 2019.`,
-    h1: 'A Hands-On Web Engineering & Local SEO Studio in Shivajinagar',
+    metaDescription: `Learn about ${SITE_CONFIG.businessName} in Shivajinagar, Bengaluru — custom website design, development, and local SEO built for neighborhood businesses.`,
+    h1: 'A Local Web Studio Built for Real Business Results',
     heroSummary:
-      'Founded in 2019 on Lady Curzon Road, we help central Bengaluru businesses replace dated websites with fast, search-ready digital storefronts.',
-    areaFocus: 'Lady Curzon Road, Shivajinagar, Bengaluru 560001',
-    priceRange: 'Transparent project & retainer pricing',
+      'We help Shivajinagar and central Bengaluru businesses replace dated websites with fast, search-ready digital storefronts.',
+    areaFocus: 'Shivajinagar, Bengaluru 560001',
+    priceRange: '₹9,999',
     timeline: 'Mon – Sat, 9:30 AM – 7:00 PM IST',
     deliverables: [
-      'Direct access to the engineers and designers building your site',
-      'Deep knowledge of Bengaluru’s retail, healthcare, and B2B corridors',
+      'Direct communication with the team building your site',
+      'Local knowledge of Bengaluru’s retail, healthcare, and B2B corridors',
       '100% ownership of domains, codebases, and analytics',
     ],
     sections: [
       {
-        h2: 'Rooted in Shivajinagar, Engineering for Modern Google Search',
+        h2: 'Focused on Speed, Clean Design & Local Google Rankings',
         paragraphs: [
-          'We started DeccanGrid Studio because local Bengaluru businesses were stuck between cheap template shops that hurt rankings and overpriced corporate agencies out of touch with neighborhood realities.',
+          'We focus on clean engineering, mobile performance, honest INR pricing, and local search architecture built for Shivajinagar and Bengaluru businesses.',
         ],
       },
     ],
@@ -3094,12 +3104,12 @@ export const CORE_WEBSITE_PAGES: SeoPageRecord[] = [
       },
       {
         href: '/contact',
-        anchorText: 'Visit Our Shivajinagar Studio',
-        context: 'Contact & map',
+        anchorText: 'Start a Project',
+        context: 'Enquiry form',
       },
     ],
-    ctaHeadline: 'Drop by our Lady Curzon Road studio for a coffee',
-    ctaSubtext: 'Let’s review your current website and map out a clear 90-day growth plan.',
+    ctaHeadline: 'Ready to discuss your website?',
+    ctaSubtext: 'Send a quick note through our enquiry form for a clear project estimate.',
     status: 'live',
     indexing: 'indexable',
     lastModified: LAUNCH_DATE,
@@ -3116,27 +3126,27 @@ export const CORE_WEBSITE_PAGES: SeoPageRecord[] = [
     relatedKeywords: [
       'Request website quote Bengaluru',
       'Free SEO audit Shivajinagar',
-      'DeccanGrid Studio phone number address',
-      'Hire web developer Lady Curzon Road',
+      'Website enquiry Shivajinagar Bengaluru',
+      'Hire web developer Shivajinagar',
     ],
     metaTitle: `Contact Website Designer Shivajinagar | ${SITE_CONFIG.businessName}`,
-    metaDescription: `Contact ${SITE_CONFIG.businessName} on Lady Curzon Road, Shivajinagar, Bengaluru for a free website design quote, local SEO audit, or in-person consultation.`,
+    metaDescription: `Contact ${SITE_CONFIG.businessName} in Shivajinagar, Bengaluru for a free website design quote or local SEO audit.`,
     h1: 'Start Your Website or Local SEO Project in Shivajinagar',
     heroSummary:
-      'Share your business details below for a written INR estimate and free local SEO check within 24 business hours.',
-    areaFocus: 'Lady Curzon Road, Near Shivaji Circle, Shivajinagar 560001',
-    priceRange: 'Free initial consultation & audit',
-    timeline: 'Response within 4 business hours',
+      'Share your business details below for a clear fixed-scope INR estimate.',
+    areaFocus: 'Shivajinagar, Bengaluru 560001',
+    priceRange: '₹9,999',
+    timeline: 'Prompt reply during business hours',
     deliverables: [
       'Written fixed-scope INR quote tailored to your goals',
-      'Quick audit of your current site and Google Business Profile',
-      'In-person meeting option in Shivajinagar or phone/WhatsApp call',
+      'Quick review of your current site and local SEO visibility',
+      'Clear timeline and deliverables before kickoff',
     ],
     sections: [
       {
-        h2: 'Direct Studio Contact & Office Location',
+        h2: 'Send an Enquiry',
         paragraphs: [
-          `Reach our Shivajinagar desk by phone at ${SITE_CONFIG.phoneDisplay}, WhatsApp at ${SITE_CONFIG.whatsappDisplay}, or visit us on Lady Curzon Road near Shivaji Circle.`,
+          'Fill out the short project form on this page and our team serving Shivajinagar and central Bengaluru will follow up with your custom estimate.',
         ],
       },
     ],
@@ -3153,8 +3163,8 @@ export const CORE_WEBSITE_PAGES: SeoPageRecord[] = [
         context: 'Complimentary diagnostic',
       },
     ],
-    ctaHeadline: 'Prefer speaking directly?',
-    ctaSubtext: `Call ${SITE_CONFIG.phoneDisplay} Monday to Saturday, 9:30 AM – 7:00 PM IST.`,
+    ctaHeadline: 'Request a free quote',
+    ctaSubtext: 'Monday to Saturday, 9:30 AM – 7:00 PM IST.',
     status: 'live',
     indexing: 'indexable',
     lastModified: LAUNCH_DATE,

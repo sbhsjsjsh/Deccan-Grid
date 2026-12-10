@@ -5,7 +5,6 @@ import { ArrowUpRight } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { resolveSiteUrl } from '@/lib/server-url';
 import caseBoutiqueImg from '@/src/assets/images/case_commercial_street_1796848961617.jpg';
-import caseClinicImg from '@/src/assets/images/case_clinic_portal_1796848960604.jpg';
 import caseCafeImg from '@/src/assets/images/case_restaurant_dining_1796848962459.jpg';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,41 +12,47 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: `Website Design Portfolio Bengaluru | ${SITE_CONFIG.businessName}`,
     description:
-      'Verified website design and local SEO results delivered for Commercial Street boutiques, Bengaluru clinics, and local restaurants.',
+      'Explore website design and local SEO solutions built for Commercial Street boutiques, Bengaluru clinics, restaurants, and local businesses.',
     alternates: { canonical: `${siteUrl}/work` },
   };
 }
 
-const PROJECTS = [
+const SOLUTIONS = [
   {
     image: caseBoutiqueImg,
-    alt: 'Commercial Street ethnic silk boutique showroom',
-    area: 'Commercial Street · E-Commerce & Local SEO',
-    name: 'Zari & Loom House',
+    alt: 'Commercial Street retail boutique showcase',
+    area: 'Commercial Street · Retail & E-Commerce',
+    name: 'Boutique & Showroom Storefronts',
     summary:
-      'Replaced a slow catalog with a clean mobile saree lookbook, WhatsApp enquiry buttons, and bridal search pages.',
-    outcome: '+184% web & WhatsApp orders in 5 months',
+      'Clean mobile lookbooks, category filters, UPI/Razorpay checkout, and local SEO pages tailored for apparel, silk saree, and jewellery stores.',
     href: '/silk-saree-ecommerce-website-bengaluru',
   },
   {
-    image: caseClinicImg,
-    alt: 'Bengaluru specialty dental and medical clinic reception',
-    area: 'Tasker Town · Clinic Website & Maps SEO',
-    name: 'Dr. Rao’s Medical & Dental Clinic',
+    image: caseCafeImg,
+    alt: 'Central Bengaluru coffee roastery and bistro dining room',
+    area: 'Shivajinagar & Frazer Town · Hospitality',
+    name: 'Restaurant, Cafe & Bakery Websites',
     summary:
-      'Launched a fast clinic website with clear specialist timings, treatment FAQs, slot booking, and Google Maps optimization.',
-    outcome: '+142% direct online appointments in 4 months',
-    href: '/dental-clinic-website-design-bengaluru',
+      'Fast HTML mobile menus (no pinch-zoom PDFs), direct table booking forms, and catering enquiry workflows designed for local diners.',
+    href: '/restaurant-website-design-shivajinagar',
+  },
+];
+
+const MORE_VERTICALS = [
+  {
+    title: 'Clinics & Dental Practices',
+    summary: 'Doctor profiles, treatment pages, consultation hours, and direct appointment request forms.',
+    href: '/clinic-website-design-shivajinagar',
   },
   {
-    image: caseCafeImg,
-    alt: 'Heritage Bengaluru coffee roastery and bistro dining room',
-    area: 'Frazer Town · Hospitality & Direct Ordering',
-    name: 'Cantonment Roasters & Bistro',
-    summary:
-      'Built a fast mobile menu with direct table reservations and corporate catering quote requests.',
-    outcome: '2.1x direct catering bookings in 90 days',
-    href: '/bakery-and-cafe-website-design-bengaluru',
+    title: 'Corporate, CA & Law Firms',
+    summary: 'Clean editorial company profiles, practice area pages, and structured enquiry capture.',
+    href: '/corporate-website-design-shivajinagar',
+  },
+  {
+    title: 'Wholesale & B2B Catalogs',
+    summary: 'Searchable digital product catalogs with SKU codes and quick bulk quotation forms.',
+    href: '/catalog-website-development-shivajinagar',
   },
 ];
 
@@ -57,25 +62,25 @@ export default function WorkPage() {
       <section className="border-b border-slate-200 py-12 lg:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
           <p className="text-xs font-medium text-slate-500">
-            Selected Work · Bengaluru Clients
+            Industry Solutions · Shivajinagar &amp; Bengaluru
           </p>
           <h1 className="font-display font-bold tracking-tight text-slate-950 text-balance text-[clamp(1.9rem,3.4vw,2.9rem)] leading-[1.12] max-w-2xl">
-            Real outcomes for local businesses
+            Websites tailored to how local Bengaluru businesses sell
           </h1>
         </div>
       </section>
 
-      <section className="py-12 lg:py-16">
+      <section className="py-12 lg:py-16 border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          {PROJECTS.map((project) => (
+          {SOLUTIONS.map((item) => (
             <article
-              key={project.name}
+              key={item.name}
               className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center pb-10 border-b border-slate-200 last:border-b-0 last:pb-0"
             >
               <div className="lg:col-span-5 relative aspect-[4/3] w-full rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
                 <Image
-                  src={project.image}
-                  alt={project.alt}
+                  src={item.image}
+                  alt={item.alt}
                   fill
                   referrerPolicy="no-referrer"
                   sizes="(max-width: 1024px) 100vw, 42vw"
@@ -83,22 +88,19 @@ export default function WorkPage() {
                 />
               </div>
               <div className="lg:col-span-7 space-y-3">
-                <p className="text-xs text-slate-500">{project.area}</p>
+                <p className="text-xs text-slate-500">{item.area}</p>
                 <h2 className="font-display text-2xl font-bold text-slate-950">
-                  {project.name}
+                  {item.name}
                 </h2>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
-                  {project.summary}
-                </p>
-                <p className="font-mono text-sm font-semibold text-blue-700 tabular-nums pt-1">
-                  {project.outcome}
+                  {item.summary}
                 </p>
                 <div className="pt-2 flex flex-wrap items-center gap-5 text-sm">
                   <Link
-                    href={project.href}
+                    href={item.href}
                     className="font-medium text-slate-900 hover:text-blue-700 inline-flex items-center gap-1"
                   >
-                    <span>Explore similar service</span>
+                    <span>Explore details</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
                   <Link
@@ -110,6 +112,23 @@ export default function WorkPage() {
                 </div>
               </div>
             </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="py-12 lg:py-16 bg-slate-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          {MORE_VERTICALS.map((v) => (
+            <Link
+              key={v.title}
+              href={v.href}
+              className="group bg-white border border-slate-200 rounded-lg p-6 space-y-2 hover:border-blue-700 transition-colors"
+            >
+              <h3 className="font-display text-lg font-semibold text-slate-950 group-hover:text-blue-700 transition-colors">
+                {v.title}
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">{v.summary}</p>
+            </Link>
           ))}
         </div>
       </section>

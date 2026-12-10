@@ -1,8 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CheckCircle2, ArrowRight, PhoneCall } from 'lucide-react';
-import { SITE_CONFIG } from '@/lib/site-config';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
 
 interface EnquiryFormProps {
   sourceSlug: string;
@@ -56,7 +55,7 @@ export default function EnquiryForm({
       });
       const data = (await res.json()) as { ok?: boolean; id?: string; error?: string };
       if (!res.ok || !data.ok) {
-        setError(data.error || 'Could not send enquiry. Please call us directly.');
+        setError(data.error || 'Could not send enquiry. Please try again.');
       } else {
         setSubmittedId(data.id || 'confirmed');
         setName('');
@@ -64,7 +63,7 @@ export default function EnquiryForm({
         setMessage('');
       }
     } catch {
-      setError('Network error. Please try again or call our studio.');
+      setError('Network error. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -80,25 +79,18 @@ export default function EnquiryForm({
               Enquiry received
             </h3>
             <p className="text-sm text-slate-600">
-              Our Shivajinagar team will reply with a clear quote within 4 business hours.
+              Thank you for reaching out. We will get back to you shortly with a clear quote.
             </p>
           </div>
         </div>
-        <div className="pt-1 flex flex-wrap items-center gap-4 text-sm">
+        <div className="pt-1">
           <button
             type="button"
             onClick={() => setSubmittedId(null)}
-            className="font-medium text-blue-700 hover:text-blue-800 underline underline-offset-4"
+            className="text-sm font-medium text-blue-700 hover:text-blue-800 underline underline-offset-4"
           >
-            Send another message
+            Send another enquiry
           </button>
-          <a
-            href={`tel:${SITE_CONFIG.phoneHref}`}
-            className="inline-flex items-center gap-1.5 text-slate-700 hover:text-slate-950"
-          >
-            <PhoneCall className="w-4 h-4" />
-            {SITE_CONFIG.phoneDisplay}
-          </a>
         </div>
       </div>
     );
@@ -117,7 +109,7 @@ export default function EnquiryForm({
           {heading}
         </h3>
         <p className="text-xs text-slate-500">
-          Direct reply from our Lady Curzon Road, Shivajinagar studio.
+          Share your requirements and we will get back to you promptly.
         </p>
       </div>
 
@@ -155,7 +147,7 @@ export default function EnquiryForm({
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+91 98450 XXXXX"
+            placeholder="Your 10-digit number"
             className="w-full min-h-[42px] px-3 py-2 text-sm bg-white border border-slate-300 rounded-md text-slate-950 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-blue-700"
           />
         </div>
@@ -193,7 +185,7 @@ export default function EnquiryForm({
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+      <div className="pt-1">
         <button
           type="submit"
           disabled={submitting}
@@ -202,17 +194,6 @@ export default function EnquiryForm({
           <span>{submitting ? 'Sending...' : 'Request Quote'}</span>
           <ArrowRight className="w-4 h-4" />
         </button>
-
-        <a
-          href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-            `Hi DeccanGrid Studio, I need a website quote for my business in ${defaultArea}.`
-          )}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-xs font-medium text-slate-600 hover:text-slate-950 underline underline-offset-4 whitespace-nowrap"
-        >
-          Message on WhatsApp
-        </a>
       </div>
     </form>
   );

@@ -84,12 +84,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     description:
       'Website design, custom web development, e-commerce engineering, and local SEO agency in Shivajinagar, Bengaluru serving Commercial Street, Infantry Road, Cunningham Road, and central Bengaluru.',
     url: siteUrl,
-    telephone: SITE_CONFIG.phoneHref,
-    email: SITE_CONFIG.email,
     priceRange: '₹₹',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: SITE_CONFIG.address.street,
       addressLocality: SITE_CONFIG.address.locality,
       addressRegion: SITE_CONFIG.address.region,
       postalCode: SITE_CONFIG.address.postalCode,

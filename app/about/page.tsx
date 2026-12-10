@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: `About Website Design Company Shivajinagar | ${SITE_CONFIG.businessName}`,
     description:
-      'Meet DeccanGrid Studio on Lady Curzon Road, Shivajinagar, Bengaluru—web designers, developers, and local SEO specialists since 2019.',
+      'Learn about DeccanGrid Studio in Shivajinagar, Bengaluru — custom website design, development, and local SEO built for neighborhood businesses.',
     alternates: { canonical: `${siteUrl}/about` },
   };
 }
@@ -23,23 +23,23 @@ export default function AboutPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
             <p className="text-xs font-medium text-slate-500">
-              About Us · Lady Curzon Road, Shivajinagar
+              About Us · Shivajinagar, Bengaluru
             </p>
             <h1 className="font-display font-bold tracking-tight text-slate-950 text-balance text-[clamp(1.9rem,3.4vw,2.9rem)] leading-[1.12]">
-              A neighborhood web studio built for real business results
+              A local web studio built for real business results
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Founded in 2019 on Lady Curzon Road, {SITE_CONFIG.businessName} works directly with Bengaluru shop owners, doctors, restaurateurs, and companies to build fast websites that rank cleanly on Google.
+              {SITE_CONFIG.businessName} works directly with shop owners, clinics, restaurants, and service firms across Shivajinagar and central Bengaluru to build fast websites that rank cleanly on Google.
             </p>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              No outsourcing, no hidden renewal traps, and no unnecessary jargon—just clean code, honest INR pricing, and in-person support right in Shivajinagar.
+              We focus on clean code, mobile speed, honest INR pricing, and straightforward communication—so you always own your domain, website files, and analytics.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact"
                 className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md"
               >
-                <span>Visit Our Studio</span>
+                <span>Start a Project</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
@@ -55,7 +55,7 @@ export default function AboutPage() {
             <div className="relative aspect-[16/10] w-full rounded-lg overflow-hidden border border-slate-200">
               <Image
                 src={heroStudioImg}
-                alt="DeccanGrid Studio office in Shivajinagar Bengaluru"
+                alt="DeccanGrid Studio web design team in Shivajinagar, Bengaluru"
                 fill
                 referrerPolicy="no-referrer"
                 sizes="(max-width: 1024px) 100vw, 50vw"

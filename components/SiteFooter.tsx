@@ -30,20 +30,11 @@ export default function SiteFooter() {
               {SITE_CONFIG.businessName}
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Website design, development, and local SEO in Shivajinagar, Bengaluru.
+              Website design, development, and local SEO serving Shivajinagar and central Bengaluru.
             </p>
-            <address className="not-italic text-xs text-slate-400 space-y-1 pt-1">
-              <p>{SITE_CONFIG.address.full}</p>
-              <p>
-                <a href={`tel:${SITE_CONFIG.phoneHref}`} className="text-slate-200 hover:text-white">
-                  {SITE_CONFIG.phoneDisplay}
-                </a>
-                {' · '}
-                <a href={`mailto:${SITE_CONFIG.email}`} className="text-slate-200 hover:text-white">
-                  {SITE_CONFIG.email}
-                </a>
-              </p>
-            </address>
+            <p className="text-xs text-slate-400 pt-1">
+              {SITE_CONFIG.address.full}
+            </p>
           </div>
 
           <div>
@@ -73,7 +64,7 @@ export default function SiteFooter() {
               </li>
               <li>
                 <Link href="/work" className="text-slate-400 hover:text-white transition-colors">
-                  Selected Work
+                  Solutions
                 </Link>
               </li>
               <li>
@@ -88,7 +79,7 @@ export default function SiteFooter() {
               </li>
               <li>
                 <Link href="/contact" className="text-slate-400 hover:text-white transition-colors">
-                  Contact
+                  Send an Enquiry
                 </Link>
               </li>
             </ul>

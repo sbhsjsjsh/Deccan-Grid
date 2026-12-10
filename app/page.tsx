@@ -1,83 +1,103 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, MapPin } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { resolveSiteUrl } from '@/lib/server-url';
 import EnquiryForm from '@/components/EnquiryForm';
 import heroStudioImg from '@/src/assets/images/hero_bengaluru_studio_1796848962242.jpg';
-import caseBoutiqueImg from '@/src/assets/images/case_commercial_street_1796848961617.jpg';
-import caseClinicImg from '@/src/assets/images/case_clinic_portal_1796848960604.jpg';
-import caseCafeImg from '@/src/assets/images/case_restaurant_dining_1796848962459.jpg';
+import benefitLocalDiscoveryImg from '@/src/assets/images/case_commercial_street_1796848961617.jpg';
+import benefit247Img from '@/src/assets/images/benefit_247_business_enquiries_1796879775070.jpg';
+import benefitCredibilityImg from '@/src/assets/images/benefit_brand_credibility_desk_1796879775922.jpg';
+import benefitMobileImg from '@/src/assets/images/benefit_mobile_first_speed_1796879776981.jpg';
+import packageShowcaseImg from '@/src/assets/images/case_restaurant_dining_1796848962459.jpg';
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = await resolveSiteUrl();
   return {
     title: `Website Developer in Shivajinagar | ${SITE_CONFIG.businessName}`,
     description:
-      'Website developer & web design company in Shivajinagar, Bengaluru. Fast, SEO-friendly websites built for Commercial Street, Infantry Road & Bengaluru businesses.',
+      'Get a complete, mobile-friendly, SEO-ready business website in Shivajinagar, Bengaluru for ₹9,999. Built to rank on Google and bring daily local enquiries.',
     alternates: { canonical: siteUrl },
     openGraph: {
       title: `Website Developer in Shivajinagar | ${SITE_CONFIG.businessName}`,
       description:
-        'Clean, fast websites and local SEO built in Shivajinagar, Bengaluru to rank on Google and bring steady client enquiries.',
+        'Complete business website design in Shivajinagar, Bengaluru for ₹9,999 — fast mobile pages, local Google SEO, and direct enquiry capture.',
       url: siteUrl,
     },
   };
 }
 
-const CORE_SERVICES = [
+const WEBSITE_BENEFITS = [
   {
     num: '01',
-    title: 'Website Design & Development',
+    label: 'Local Google Visibility',
+    title: 'Get found first when Shivajinagar customers search Google',
     description:
-      'Clean, fast websites tailored for shops, clinics, offices, and growing brands — built to look sharp and load fast on every phone.',
-    href: '/website-developer-in-shivajinagar',
-    linkText: 'Website Developer in Shivajinagar',
-  },
-  {
-    num: '02',
-    title: 'Local SEO & Google Maps',
-    description:
-      'On-page SEO, local schema, and Google Business optimization so Shivajinagar and central Bengaluru buyers find you first.',
+      'Before visiting a shop, clinic, or office around Shivajinagar, Commercial Street, or Infantry Road, customers check Google on their phones. A clean SEO-ready website helps your business appear right when nearby buyers are ready to enquire.',
+    points: [
+      'Structured for Shivajinagar & Bengaluru local Google searches',
+      'Connects cleanly with your Google Business Profile and Maps',
+    ],
+    image: benefitLocalDiscoveryImg,
+    alt: 'Local retail showroom in Commercial Street and Shivajinagar attracting nearby customers via Google search',
     href: '/seo-services-in-shivajinagar',
     linkText: 'SEO Services in Shivajinagar',
   },
   {
-    num: '03',
-    title: 'Online Stores & Redesigns',
+    num: '02',
+    label: '24/7 Lead Capture',
+    title: 'Receive business enquiries even after closing hours',
     description:
-      'UPI-ready e-commerce stores, WhatsApp catalogs, and SEO-safe redesigns with transparent INR pricing starting at ₹15,000.',
-    href: '/ecommerce-website-development-shivajinagar',
-    linkText: 'Ecommerce Development',
+      'Your shop or office may close in the evening, but customers keep searching late at night and on Sundays. Your website showcases your services, answers common questions, and collects customer enquiries around the clock.',
+    points: [
+      'Built-in enquiry form captures customer requirements anytime',
+      'Never miss interested buyers during peak hours or holidays',
+    ],
+    image: benefit247Img,
+    alt: 'Bengaluru business owner reviewing incoming website customer enquiries on a laptop',
+    href: '/website-developer-in-shivajinagar',
+    linkText: 'Website Developer in Shivajinagar',
+  },
+  {
+    num: '03',
+    label: 'Brand Trust & Credibility',
+    title: 'Look established and trustworthy before a customer calls',
+    description:
+      'Buyers compare businesses online in seconds. Having your own clean, modern website builds immediate confidence—unlike relying only on social media pages or crowded listing directories filled with competitor ads.',
+    points: [
+      'Dedicated space to present your services, pricing, and location clearly',
+      'Zero competitor ads or distractions on your business pages',
+    ],
+    image: benefitCredibilityImg,
+    alt: 'Clean modern business website displayed on a laptop and smartphone on a studio desk',
+    href: '/website-design-company-shivajinagar',
+    linkText: 'Website Design Company Shivajinagar',
+  },
+  {
+    num: '04',
+    label: 'Mobile-First Speed',
+    title: 'Open fast on every phone and convert visitors smoothly',
+    description:
+      'Most local Bengaluru customers browse on smartphones over 4G and 5G networks. We design lightweight, mobile-friendly pages that load quickly, stay easy to read on small screens, and guide visitors straight to your enquiry form.',
+    points: [
+      'Responsive layout built for comfortable mobile browsing',
+      'Fast loading speed that keeps customers on your site',
+    ],
+    image: benefitMobileImg,
+    alt: 'Customer comfortably browsing a fast mobile-friendly business website on a smartphone',
+    href: '/web-development-services-shivajinagar',
+    linkText: 'Web Development Services Shivajinagar',
   },
 ];
 
-const SELECTED_WORK = [
-  {
-    image: caseBoutiqueImg,
-    alt: 'Commercial Street Bengaluru designer ethnic silk boutique',
-    name: 'Zari & Loom House',
-    area: 'Commercial Street',
-    result: '+184% web & WhatsApp orders in 5 months',
-    href: '/boutique-website-design-commercial-street',
-  },
-  {
-    image: caseClinicImg,
-    alt: 'Bengaluru specialty dental and medical clinic reception',
-    name: 'Dr. Rao’s Medical & Dental Clinic',
-    area: 'Tasker Town',
-    result: '+142% direct online appointments in 4 months',
-    href: '/clinic-website-design-shivajinagar',
-  },
-  {
-    image: caseCafeImg,
-    alt: 'Central Bengaluru coffee roastery and bistro dining room',
-    name: 'Cantonment Roasters & Bistro',
-    area: 'Frazer Town',
-    result: '2.1x direct catering bookings in 90 days',
-    href: '/restaurant-website-design-shivajinagar',
-  },
+const PACKAGE_INCLUSIONS = [
+  'Up to 5 custom mobile-friendly business pages',
+  'Shivajinagar & Bengaluru local SEO + schema setup',
+  'Fast-loading design optimized for smartphones',
+  'Direct customer enquiry form & location section',
+  'SSL security, robots.txt, sitemap & Search Console',
+  '100% ownership of your domain and website code',
 ];
 
 const QUICK_LOCAL_LINKS = [
@@ -96,36 +116,37 @@ export default function HomePage() {
     <div className="bg-white">
       {/* 1. CLEAN HERO */}
       <section className="border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <p className="text-xs font-medium text-slate-500">
                 Shivajinagar, Bengaluru · Web Design &amp; Local SEO
               </p>
-              <h1 className="font-display font-bold tracking-tight text-slate-950 text-balance leading-[1.1] text-[clamp(2.1rem,3.8vw,3.35rem)]">
-                Clean websites that rank in Shivajinagar and bring real enquiries
+              <h1 className="font-display font-bold tracking-tight text-slate-950 text-balance leading-[1.08] text-[clamp(2.1rem,3.8vw,3.3rem)]">
+                Complete business website for{' '}
+                <span className="text-blue-700 tabular-nums">₹9,999</span> — built to rank in Shivajinagar
               </h1>
               <p className="text-base text-slate-600 leading-relaxed max-w-lg">
-                We build fast, mobile-friendly websites and local Google search presence for businesses across Shivajinagar, Commercial Street, Infantry Road, and central Bengaluru.
+                Take your shop, clinic, office, or local brand online with a fast, mobile-friendly website engineered to show up on Google across Shivajinagar, Commercial Street, and Bengaluru.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-1">
                 <a
                   href="#enquiry"
                   className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors whitespace-nowrap shrink-0"
                 >
-                  <span>Request Free Quote</span>
+                  <span>Get Your ₹9,999 Website</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
-                <Link
-                  href="/work"
+                <a
+                  href="#benefits"
                   className="min-h-[44px] inline-flex items-center gap-1 px-2 text-sm font-medium text-slate-700 hover:text-blue-700 transition-colors whitespace-nowrap shrink-0"
                 >
-                  <span>View recent work</span>
+                  <span>See website benefits</span>
                   <ArrowUpRight className="w-4 h-4" />
-                </Link>
+                </a>
               </div>
-              <p className="text-xs text-slate-500 pt-1">
-                Starting from ₹15,000 · Launched in 7–14 days · Direct studio support
+              <p className="text-xs text-slate-500 pt-1 tabular-nums">
+                One simple ₹9,999 plan · Ready in 5–7 days · 100% domain &amp; website ownership
               </p>
             </div>
 
@@ -146,135 +167,199 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. SERVICES — Clean Hairline Editorial List */}
-      <section className="py-14 lg:py-20 border-b border-slate-200">
+      {/* 2. WEBSITE BENEFITS — EXPLAINED WITH IMAGES */}
+      <section id="benefits" className="py-14 lg:py-20 border-b border-slate-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="max-w-2xl space-y-2.5">
+            <p className="text-xs font-medium text-slate-500">
+              Why Your Business Needs a Website
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 text-balance">
+              Four clear ways a website brings more customers to your business
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Whether you run a retail store, clinic, restaurant, or service firm in Bengaluru, here is how a clean website pays for itself every single month.
+            </p>
+          </div>
+
+          <div className="divide-y divide-slate-200 border-t border-slate-200">
+            {WEBSITE_BENEFITS.map((item, idx) => {
+              const isReversed = idx % 2 === 1;
+              return (
+                <article
+                  key={item.num}
+                  className="py-10 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+                >
+                  <div
+                    className={`lg:col-span-6 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}
+                  >
+                    <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+                      <Image
+                        src={item.image}
+                        alt={item.alt}
+                        fill
+                        referrerPolicy="no-referrer"
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  </div>
+
+                  <div
+                    className={`lg:col-span-6 space-y-4 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}
+                  >
+                    <p className="text-xs font-medium text-slate-500">
+                      <span className="font-mono text-blue-700 tabular-nums">{item.num}</span>
+                      {' · '}
+                      {item.label}
+                    </p>
+                    <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-slate-950 text-balance leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                      {item.description}
+                    </p>
+                    <ul className="space-y-2 pt-1 text-sm text-slate-700">
+                      {item.points.map((pt) => (
+                        <li key={pt} className="flex items-start gap-2.5">
+                          <Check className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="pt-2">
+                      <Link
+                        href={item.href}
+                        className="inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:text-blue-800"
+                      >
+                        <span>{item.linkText}</span>
+                        <ArrowUpRight className="w-4 h-4 shrink-0" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. ONLY ₹9,999 ALL-IN-ONE WEBSITE PLAN — VISUAL BREAKDOWN */}
+      <section id="pricing" className="py-14 lg:py-20 bg-slate-50 border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
-              What we build for Bengaluru businesses
-            </h2>
+            <div className="space-y-2 max-w-xl">
+              <p className="text-xs font-medium text-slate-500">
+                One Simple, Transparent Plan
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
+                Everything included in our ₹9,999 website plan
+              </h2>
+            </div>
             <Link
               href="/services"
               className="text-sm font-medium text-blue-700 hover:text-blue-800 inline-flex items-center gap-1 whitespace-nowrap"
             >
-              <span>Services &amp; pricing</span>
+              <span>View full plan details</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="divide-y divide-slate-200 border-y border-slate-200">
-            {CORE_SERVICES.map((svc) => (
-              <div
-                key={svc.num}
-                className="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline"
-              >
-                <div className="md:col-span-4 flex items-baseline gap-3">
-                  <span className="font-mono text-xs text-slate-400 tabular-nums">
-                    {svc.num}.
-                  </span>
-                  <h3 className="font-display text-lg font-semibold text-slate-950">
-                    {svc.title}
-                  </h3>
-                </div>
-                <p className="md:col-span-5 text-sm text-slate-600 leading-relaxed">
-                  {svc.description}
-                </p>
-                <div className="md:col-span-3 md:text-right">
-                  <Link
-                    href={svc.href}
-                    className="inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:text-blue-800"
-                  >
-                    <span>{svc.linkText}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-                  </Link>
-                </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-5 flex flex-col justify-between bg-white border border-slate-200 rounded-lg overflow-hidden">
+              <div className="relative aspect-[4/3] w-full bg-slate-100">
+                <Image
+                  src={packageShowcaseImg}
+                  alt="Local Bengaluru shop and hospitality business growing direct customer orders with a website"
+                  fill
+                  referrerPolicy="no-referrer"
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+              <div className="p-6 space-y-2">
+                <h3 className="font-display text-lg font-semibold text-slate-950">
+                  Built for shops, clinics, cafes &amp; local offices
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Skip confusing tiers and hidden upsells. Launch a fast, professional site your customers can find directly on Google for one flat price.
+                </p>
+              </div>
+            </div>
 
-      {/* 3. SELECTED WORK — Calm 3-Column Visual Proof */}
-      <section className="py-14 lg:py-20 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
-              Recent local results
-            </h2>
-            <Link
-              href="/work"
-              className="text-sm font-medium text-slate-700 hover:text-blue-700 inline-flex items-center gap-1 whitespace-nowrap"
-            >
-              <span>All case studies</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-            {SELECTED_WORK.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="group space-y-3 block"
-              >
-                <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden border border-slate-200 bg-white">
-                  <Image
-                    src={item.image}
-                    alt={item.alt}
-                    fill
-                    referrerPolicy="no-referrer"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover group-hover:scale-[1.02] transition-transform duration-200"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <p className="text-xs text-slate-500">{item.area}</p>
-                  <h3 className="font-display text-base font-semibold text-slate-950 group-hover:text-blue-700 transition-colors">
-                    {item.name}
-                  </h3>
-                  <p className="text-sm font-medium text-slate-700 tabular-nums">
-                    {item.result}
+            <div className="lg:col-span-7 bg-white border border-slate-200 rounded-lg p-6 sm:p-8 flex flex-col justify-between space-y-6">
+              <div className="space-y-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-4 pb-5 border-b border-slate-200">
+                  <div>
+                    <p className="text-xs font-medium text-slate-500">
+                      All-in-One Business Website Plan
+                    </p>
+                    <p className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-slate-950 tabular-nums mt-1">
+                      ₹9,999
+                    </p>
+                  </div>
+                  <p className="text-xs text-slate-500">
+                    One-time price · Ready in 5–7 days
                   </p>
                 </div>
-              </Link>
-            ))}
+
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  No confusing packages or hidden lock-in. Just one clear plan designed for Shivajinagar and Bengaluru businesses that want a clean, credible website that ranks on Google.
+                </p>
+
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-slate-700 pt-1">
+                  {PACKAGE_INCLUSIONS.map((point) => (
+                    <li key={point} className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                <a
+                  href="#enquiry"
+                  className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors whitespace-nowrap"
+                >
+                  <span>Book the ₹9,999 Plan</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <Link
+                  href="/work"
+                  className="min-h-[44px] inline-flex items-center gap-1 text-sm font-medium text-slate-700 hover:text-blue-700 transition-colors"
+                >
+                  <span>See industry solutions</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 4. QUIET ENQUIRY + LOCAL AREAS */}
+      {/* 4. QUIET ENQUIRY + LOCAL SEO LINKS */}
       <section id="enquiry" className="py-14 lg:py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-4">
               <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 text-balance">
-                Let’s talk about your website
+                Ready to launch your ₹9,999 website?
               </h2>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Share a quick note and get a clear written INR quote within 4 business hours — or drop by our studio in Shivajinagar.
+                Share a few details about your business and we will respond with a simple launch timeline for our all-in-one ₹9,999 website plan.
               </p>
-              <div className="pt-3 space-y-2.5 text-sm text-slate-600">
-                <p className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-1" />
-                  <span>{SITE_CONFIG.address.full}</span>
-                </p>
-                <p className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-slate-400 shrink-0" />
-                  <a
-                    href={`tel:${SITE_CONFIG.phoneHref}`}
-                    className="font-medium text-slate-900 hover:text-blue-700"
-                  >
-                    {SITE_CONFIG.phoneDisplay}
-                  </a>
-                </p>
-              </div>
+              <p className="flex items-start gap-2.5 pt-2 text-sm text-slate-600">
+                <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-1" />
+                <span>Serving {SITE_CONFIG.address.full} &amp; Central Bengaluru</span>
+              </p>
             </div>
 
             <div className="lg:col-span-7">
               <EnquiryForm
                 sourceSlug="/"
                 defaultArea="Shivajinagar, Bengaluru"
-                heading="Get a Free Quote"
+                heading="Request Your ₹9,999 Website"
                 compact
               />
             </div>

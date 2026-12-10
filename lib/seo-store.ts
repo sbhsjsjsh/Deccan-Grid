@@ -223,7 +223,7 @@ export function createCustomSeoPage(input: CreateSeoPageInput): SeoPageRecord {
     h1: input.h1.trim(),
     heroSummary: input.heroSummary.trim(),
     areaFocus: input.areaFocus.trim() || 'Shivajinagar, Bengaluru',
-    priceRange: input.priceRange?.trim() || '₹18,000 – ₹65,000',
+    priceRange: input.priceRange?.trim() || '₹9,999',
     timeline: input.timeline?.trim() || '7 – 14 business days',
     deliverables: [
       'Custom responsive website design tailored for mobile buyers',
@@ -236,7 +236,7 @@ export function createCustomSeoPage(input: CreateSeoPageInput): SeoPageRecord {
         h2: `Why Choose ${businessName} for ${input.primaryKeyword.trim()}`,
         paragraphs: [
           input.heroSummary.trim(),
-          `From our Shivajinagar studio near Lady Curzon Road and Commercial Street, we build fast, conversion-oriented websites structured to capture high-intent local Bengaluru traffic.`,
+          `Serving Shivajinagar, Commercial Street, and central Bengaluru, we build fast, conversion-oriented websites structured to capture high-intent local traffic.`,
         ],
       },
     ],

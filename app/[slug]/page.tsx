@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Check, MapPin, Phone } from 'lucide-react';
+import { Check, MapPin } from 'lucide-react';
 import { getPageBySlugKey } from '@/lib/seo-store';
 import { SITE_CONFIG, safeJsonLd } from '@/lib/site-config';
 import { resolveSiteUrl } from '@/lib/server-url';
@@ -81,10 +81,8 @@ export default async function SeoLandingPage({ params }: SlugPageProps) {
       '@type': 'ProfessionalService',
       '@id': `${siteUrl}/#localbusiness`,
       name: SITE_CONFIG.businessName,
-      telephone: SITE_CONFIG.phoneHref,
       address: {
         '@type': 'PostalAddress',
-        streetAddress: SITE_CONFIG.address.street,
         addressLocality: SITE_CONFIG.address.locality,
         addressRegion: SITE_CONFIG.address.region,
         postalCode: SITE_CONFIG.address.postalCode,
@@ -270,18 +268,10 @@ export default async function SeoLandingPage({ params }: SlugPageProps) {
               compact
             />
 
-            <div className="px-1 space-y-1.5 text-xs text-slate-500">
-              <p className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
-                <span>{SITE_CONFIG.address.full}</span>
-              </p>
-              <p className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                <a href={`tel:${SITE_CONFIG.phoneHref}`} className="text-slate-700 hover:text-blue-700">
-                  {SITE_CONFIG.phoneDisplay}
-                </a>
-              </p>
-            </div>
+            <p className="px-1 flex items-start gap-2 text-xs text-slate-500">
+              <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
+              <span>Serving {SITE_CONFIG.address.full} &amp; nearby Bengaluru areas</span>
+            </p>
           </div>
         </div>
       </section>
