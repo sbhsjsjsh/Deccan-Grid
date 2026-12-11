@@ -8,9 +8,9 @@ import EnquiryForm from '@/components/EnquiryForm';
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = await resolveSiteUrl();
   return {
-    title: `Web Development Services Shivajinagar | ${SITE_CONFIG.businessName}`,
+    title: 'Web Development Services Shivajinagar | DeccanGrid',
     description:
-      'One simple ₹9,999 website design and local SEO plan in Shivajinagar, Bengaluru — mobile-friendly pages, Google SEO, and direct enquiry capture.',
+      'One simple ₹9,999 website design and local SEO plan in Shivajinagar, Bengaluru — mobile-friendly pages, Google SEO, and direct enquiry capture | DeccanGrid',
     alternates: { canonical: `${siteUrl}/services` },
   };
 }

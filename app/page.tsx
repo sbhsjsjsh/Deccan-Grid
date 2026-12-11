@@ -15,14 +15,14 @@ import packageShowcaseImg from '@/src/assets/images/case_restaurant_dining_17968
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = await resolveSiteUrl();
   return {
-    title: `Website Developer in Shivajinagar | ${SITE_CONFIG.businessName}`,
+    title: 'Website Developer in Shivajinagar | DeccanGrid',
     description:
-      'Get a complete, mobile-friendly, SEO-ready business website in Shivajinagar, Bengaluru for ₹9,999. Built to rank on Google and bring daily local enquiries.',
+      'Get a complete, mobile-friendly, SEO-ready business website in Shivajinagar, Bengaluru for ₹9,999. Built to rank on Google and bring enquiries | DeccanGrid',
     alternates: { canonical: siteUrl },
     openGraph: {
-      title: `Website Developer in Shivajinagar | ${SITE_CONFIG.businessName}`,
+      title: 'Website Developer in Shivajinagar | DeccanGrid',
       description:
-        'Complete business website design in Shivajinagar, Bengaluru for ₹9,999 — fast mobile pages, local Google SEO, and direct enquiry capture.',
+        'Complete business website design in Shivajinagar, Bengaluru for ₹9,999 — fast mobile pages, local Google SEO, and direct enquiry capture | DeccanGrid',
       url: siteUrl,
     },
   };
@@ -375,7 +375,7 @@ export default function HomePage() {
                 href="/locations"
                 className="text-xs font-medium text-blue-700 hover:text-blue-800 inline-flex items-center gap-1"
               >
-                <span>Browse all 120 Bengaluru SEO guides</span>
+                <span>Browse all 140 Bengaluru SEO guides</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

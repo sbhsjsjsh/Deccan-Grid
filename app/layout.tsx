@@ -37,11 +37,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `Website Developer in Shivajinagar | ${SITE_CONFIG.businessName}`,
-    template: `%s`,
+    default: 'Website Developer in Shivajinagar | DeccanGrid',
+    template: '%s',
   },
   description:
-    'Top-rated website developer & web design company in Shivajinagar, Bengaluru. We build fast, SEO-friendly websites for Commercial Street, Infantry Road & Bengaluru businesses.',
+    'Get a complete, mobile-friendly, SEO-ready business website in Shivajinagar, Bengaluru for ₹9,999. Built to rank on Google and bring enquiries | DeccanGrid',
   alternates: {
     canonical: siteUrl,
   },
@@ -50,15 +50,15 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: siteUrl,
     siteName: SITE_CONFIG.businessName,
-    title: `Website Developer in Shivajinagar | ${SITE_CONFIG.businessName}`,
+    title: 'Website Developer in Shivajinagar | DeccanGrid',
     description:
-      'Custom website design, web development, and local SEO services in Shivajinagar, Bengaluru built to rank #1 and convert local traffic.',
+      'Complete ₹9,999 business website design & local SEO in Shivajinagar, Bengaluru built to rank on Google and bring local enquiries | DeccanGrid',
   },
   twitter: {
     card: 'summary_large_image',
-    title: `Website Developer in Shivajinagar | ${SITE_CONFIG.businessName}`,
+    title: 'Website Developer in Shivajinagar | DeccanGrid',
     description:
-      'Custom website design, web development, and local SEO services in Shivajinagar, Bengaluru built to rank #1 and convert local traffic.',
+      'Complete ₹9,999 business website design & local SEO in Shivajinagar, Bengaluru built to rank on Google and bring local enquiries | DeccanGrid',
   },
   robots: {
     index: true,

@@ -9,9 +9,9 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = await resolveSiteUrl();
   return {
-    title: `Shivajinagar Bengaluru Web Design Areas | ${SITE_CONFIG.businessName}`,
+    title: 'Shivajinagar Bengaluru Web Design Areas | DeccanGrid',
     description:
-      'Browse all 120 dedicated website design, web development, local SEO, and Bengaluru industry pages serving Shivajinagar, Commercial Street, and central Bengaluru.',
+      'Browse all 140 dedicated website design, web development, local SEO, and Bengaluru industry pages serving Shivajinagar & central Bengaluru | DeccanGrid',
     alternates: { canonical: `${siteUrl}/locations` },
   };
 }

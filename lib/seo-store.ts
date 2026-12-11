@@ -204,9 +204,15 @@ export function createCustomSeoPage(input: CreateSeoPageInput): SeoPageRecord {
 
   const today = new Date().toISOString().slice(0, 10);
   const businessName = SITE_CONFIG.businessName;
-  const metaTitle = input.primaryKeyword.includes(businessName)
-    ? input.primaryKeyword
-    : `${input.primaryKeyword} | ${businessName}`;
+  const brandMetaSuffix = '| DeccanGrid';
+  const rawKeyword = input.primaryKeyword.trim();
+  const metaTitle = rawKeyword.toLowerCase().includes('| deccangrid')
+    ? rawKeyword
+    : `${rawKeyword} ${brandMetaSuffix}`;
+  const rawDescription = input.metaDescription.trim();
+  const metaDescription = rawDescription.toLowerCase().includes('| deccangrid')
+    ? rawDescription
+    : `${rawDescription} ${brandMetaSuffix}`;
 
   const newPage: SeoPageRecord = {
     id: `custom-${Date.now()}`,
@@ -216,10 +222,10 @@ export function createCustomSeoPage(input: CreateSeoPageInput): SeoPageRecord {
     isCoreRoute: false,
     cluster: input.cluster,
     priority: 0.8,
-    primaryKeyword: input.primaryKeyword.trim(),
+    primaryKeyword: rawKeyword,
     relatedKeywords: input.relatedKeywords.slice(0, 6),
     metaTitle,
-    metaDescription: input.metaDescription.trim(),
+    metaDescription,
     h1: input.h1.trim(),
     heroSummary: input.heroSummary.trim(),
     areaFocus: input.areaFocus.trim() || 'Shivajinagar, Bengaluru',

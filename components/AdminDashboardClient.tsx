@@ -790,7 +790,7 @@ export default function AdminDashboardClient() {
                   No enquiries submitted yet
                 </p>
                 <p className="text-sm text-slate-500">
-                  Leads submitted from the homepage, /contact, or any of the 120 SEO landing pages will appear here automatically.
+                  Leads submitted from the homepage, /contact, or any of the 140 SEO landing pages will appear here automatically.
                 </p>
               </div>
             ) : (

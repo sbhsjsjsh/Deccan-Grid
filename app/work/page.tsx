@@ -10,9 +10,9 @@ import caseCafeImg from '@/src/assets/images/case_restaurant_dining_179684896245
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = await resolveSiteUrl();
   return {
-    title: `Website Design Portfolio Bengaluru | ${SITE_CONFIG.businessName}`,
+    title: 'Website Design Portfolio Bengaluru | DeccanGrid',
     description:
-      'Explore website design and local SEO solutions built for Commercial Street boutiques, Bengaluru clinics, restaurants, and local businesses.',
+      'Explore website design and local SEO solutions built for Commercial Street boutiques, Bengaluru clinics, restaurants, and local businesses | DeccanGrid',
     alternates: { canonical: `${siteUrl}/work` },
   };
 }

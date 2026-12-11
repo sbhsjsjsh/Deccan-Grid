@@ -9,9 +9,9 @@ import heroStudioImg from '@/src/assets/images/hero_bengaluru_studio_17968489622
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = await resolveSiteUrl();
   return {
-    title: `About Website Design Company Shivajinagar | ${SITE_CONFIG.businessName}`,
+    title: 'About Website Design Company Shivajinagar | DeccanGrid',
     description:
-      'Learn about DeccanGrid Studio in Shivajinagar, Bengaluru — custom website design, development, and local SEO built for neighborhood businesses.',
+      'Learn about DeccanGrid in Shivajinagar, Bengaluru — custom ₹9,999 website design, development, and local SEO for neighborhood businesses | DeccanGrid',
     alternates: { canonical: `${siteUrl}/about` },
   };
 }

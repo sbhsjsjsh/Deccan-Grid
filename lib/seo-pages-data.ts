@@ -3183,15 +3183,537 @@ const RAW_100_SLUGS: RawSlugSeed[] = [
     customFaqA:
       'Our flat ₹9,999 plan includes up to 5 custom mobile-friendly pages, Shivajinagar & Bengaluru local SEO setup, LocalBusiness schema, a working customer enquiry form, SSL security, XML sitemap, and full ownership of your website.',
   },
+  // ================= EXPANSION CLUSTER 2: 20 NEW HIGH-INTENT SLUGS (121–140) =================
+  {
+    slugKey: 'website-design-hsr-layout-bengaluru',
+    pageName: 'Website Design HSR Layout Bengaluru',
+    primaryKeyword: 'Website Design HSR Layout Bengaluru',
+    relatedKeywords: [
+      'web designer hsr layout sector 1 2 7',
+      'startup website design hsr layout bangalore',
+      'website developer near 27th main hsr layout',
+      'local seo website hsr layout bengaluru',
+    ],
+    cluster: 'Micro-Locations',
+    areaFocus: 'HSR Layout, Bengaluru',
+    audience: 'startups, clinics, cafes, fitness studios, and local agencies across HSR Layout Sectors 1 to 7',
+    localHook:
+      'Businesses and startups around 27th Main and Sector 2 in HSR Layout rely on clean, fast websites to turn daily Google searches into confirmed leads.',
+    valueAngle:
+      'Modern, mobile-friendly websites with crisp Bengaluru SEO built for HSR Layout brands under our single all-in-one ₹9,999 plan.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Up to 5 clean, fast-loading responsive pages tailored for HSR Layout buyers',
+      'Local SEO metadata and schema targeting HSR Layout & South-East Bengaluru',
+      'Direct enquiry capture form built for smooth mobile conversion',
+      'SSL security, robots.txt, dynamic sitemap, and Search Console setup',
+    ],
+  },
+  {
+    slugKey: 'website-developer-whitefield-bengaluru',
+    pageName: 'Website Developer Whitefield Bengaluru',
+    primaryKeyword: 'Website Developer Whitefield Bengaluru',
+    relatedKeywords: [
+      'web design company whitefield bangalore',
+      'website designer near itpl whitefield',
+      'business website development whitefield',
+      'seo friendly website whitefield bengaluru',
+    ],
+    cluster: 'Micro-Locations',
+    areaFocus: 'Whitefield, Bengaluru',
+    audience: 'IT service firms, clinics, interior studios, restaurants, and local shops across Whitefield & ITPL',
+    localHook:
+      'Tech professionals and families in Whitefield search Google first before visiting a clinic, hiring a contractor, or booking any local service.',
+    valueAngle:
+      'Fast, clean-coded websites built to rank across Whitefield and Bengaluru searches—delivered in 5–7 days for a flat ₹9,999.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Responsive business website tuned for fast mobile and desktop loading',
+      'Local SEO targeting Whitefield, ITPL, and East Bengaluru queries',
+      'Clear service pages and built-in customer enquiry form',
+      '100% ownership of your domain, files, and source code',
+    ],
+  },
+  {
+    slugKey: 'web-design-company-btm-layout-bengaluru',
+    pageName: 'Web Design Company BTM Layout Bengaluru',
+    primaryKeyword: 'Web Design Company BTM Layout Bengaluru',
+    relatedKeywords: [
+      'website developer btm layout 1st 2nd stage',
+      'affordable website design btm layout bangalore',
+      'coaching and pg website design btm layout',
+      'local web designer btm layout bengaluru',
+    ],
+    cluster: 'Micro-Locations',
+    areaFocus: 'BTM Layout, Bengaluru',
+    audience: 'training institutes, clinics, co-living spaces, cafes, and service shops across BTM 1st & 2nd Stage',
+    localHook:
+      'High student and young-professional footfall across BTM Layout makes Google search visibility the fastest way to win steady local enquiries.',
+    valueAngle:
+      'Lightweight, conversion-ready websites designed for BTM Layout businesses with local SEO included for ₹9,999.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Custom 5-page mobile-friendly website built for quick reading on phones',
+      'BTM Layout & South Bengaluru local SEO structure and schema',
+      'Direct enquiry form capturing leads 24/7 even after business hours',
+      'SSL, XML sitemap, and Google Search Console indexing setup',
+    ],
+  },
+  {
+    slugKey: 'website-developer-marathahalli-bengaluru',
+    pageName: 'Website Developer Marathahalli Bengaluru',
+    primaryKeyword: 'Website Developer Marathahalli Bengaluru',
+    relatedKeywords: [
+      'web design agency marathahalli bangalore',
+      'website designer outer ring road marathahalli',
+      'business website developer marathahalli',
+      'affordable web design marathahalli bengaluru',
+    ],
+    cluster: 'Micro-Locations',
+    areaFocus: 'Marathahalli & Outer Ring Road, Bengaluru',
+    audience: 'coaching centers, clinics, showrooms, logistics offices, and service firms near Marathahalli Bridge',
+    localHook:
+      'Busy commuters and residents along Marathahalli and Outer Ring Road compare businesses on their phones—and pick the one with clear services and fast pages.',
+    valueAngle:
+      'Search-ready business websites built to help Marathahalli companies rank locally and capture direct enquiries under our ₹9,999 plan.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Clean responsive design tested for fast 4G/5G mobile browsing',
+      'On-page SEO tuned for Marathahalli & Outer Ring Road search intent',
+      'Structured service sections and simple customer enquiry form',
+      'Full technical SEO, SSL security, and complete domain ownership',
+    ],
+  },
+  {
+    slugKey: 'web-development-electronic-city-bengaluru',
+    pageName: 'Web Development Electronic City Bengaluru',
+    primaryKeyword: 'Web Development Electronic City Bengaluru',
+    relatedKeywords: [
+      'website design company electronic city phase 1 2',
+      'b2b website developer electronic city bangalore',
+      'industrial web design electronic city',
+      'affordable website maker electronic city',
+    ],
+    cluster: 'Micro-Locations',
+    areaFocus: 'Electronic City Phase 1 & 2, Bengaluru',
+    audience: 'B2B suppliers, tech vendors, clinics, hostels, and service firms in Electronic City Phase 1 & Phase 2',
+    localHook:
+      'Corporate teams and residents in Electronic City vet vendors and service providers online before making a single enquiry.',
+    valueAngle:
+      'Dependable, fast-loading websites tailored for Electronic City enterprises and local businesses—launched cleanly for ₹9,999.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Structured company profile, service overview, and enquiry pages',
+      'Local SEO targeting Electronic City & South Bengaluru searches',
+      'Clean mobile-first layout built with modern web standards',
+      'Dynamic sitemap, robots.txt, and Google Search Console setup',
+    ],
+  },
+  {
+    slugKey: 'website-designer-yelahanka-bengaluru',
+    pageName: 'Website Designer Yelahanka Bengaluru',
+    primaryKeyword: 'Website Designer Yelahanka Bengaluru',
+    relatedKeywords: [
+      'website developer yelahanka new town bangalore',
+      'web design company yelahanka north bengaluru',
+      'school and clinic website yelahanka',
+      'local seo website yelahanka',
+    ],
+    cluster: 'Micro-Locations',
+    areaFocus: 'Yelahanka & North Bengaluru',
+    audience: 'schools, clinics, real estate agencies, showrooms, and local shops in Yelahanka & Yelahanka New Town',
+    localHook:
+      'Expanding residential communities across Yelahanka New Town bring fresh local search demand every week for trusted neighborhood services.',
+    valueAngle:
+      'Clean, credible websites built with North Bengaluru local SEO so Yelahanka businesses get found first on Google for ₹9,999.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Up to 5 custom pages showcasing services, benefits, and location',
+      'LocalBusiness schema and metadata targeting Yelahanka searches',
+      'Working enquiry form that captures customer needs around the clock',
+      'SSL security, sitemap setup, and full code ownership',
+    ],
+  },
+  {
+    slugKey: 'web-design-company-banashankari-bengaluru',
+    pageName: 'Web Design Company Banashankari Bengaluru',
+    primaryKeyword: 'Web Design Company Banashankari Bengaluru',
+    relatedKeywords: [
+      'website developer banashankari 2nd 3rd stage',
+      'web designer near bsk bengaluru',
+      'small business website banashankari bangalore',
+      'seo website design banashankari',
+    ],
+    cluster: 'Micro-Locations',
+    areaFocus: 'Banashankari, Bengaluru',
+    audience: 'clinics, retail stores, coaching academies, and home-service companies in Banashankari 2nd & 3rd Stage',
+    localHook:
+      'Families across Banashankari search Google daily for clinics, tutors, shops, and home services—choosing businesses that look clear and reliable online.',
+    valueAngle:
+      'Straightforward, mobile-friendly websites with local SEO built for Banashankari businesses under our single ₹9,999 plan.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Clean mobile-responsive business website ready within a week',
+      'Local SEO targeting Banashankari & South Bengaluru buyers',
+      'Clear enquiry form and Google Maps readiness',
+      'Complete domain and website ownership with zero hidden fees',
+    ],
+  },
+  {
+    slugKey: 'website-developer-basavanagudi-bengaluru',
+    pageName: 'Website Developer Basavanagudi Bengaluru',
+    primaryKeyword: 'Website Developer Basavanagudi Bengaluru',
+    relatedKeywords: [
+      'web design company basavanagudi bangalore',
+      'website designer gandhi bazaar basavanagudi',
+      'heritage shop website basavanagudi',
+      'local web development basavanagudi',
+    ],
+    cluster: 'Micro-Locations',
+    areaFocus: 'Basavanagudi & Gandhi Bazaar, Bengaluru',
+    audience: 'established stores, clinics, sweet shops, colleges, and offices around Gandhi Bazaar & Basavanagudi',
+    localHook:
+      'Iconic neighborhood businesses around Gandhi Bazaar and DVG Road earn even stronger reach when paired with a fast, searchable website.',
+    valueAngle:
+      'Clean, respectful digital storefronts crafted for Basavanagudi shops and professionals with local Google SEO included for ₹9,999.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Custom 5-page responsive website with crisp typography and imagery',
+      'Local SEO targeting Basavanagudi, Gandhi Bazaar & Bengaluru searches',
+      'Direct customer enquiry form built for effortless mobile use',
+      'HTTPS security, XML sitemap, and Search Console configuration',
+    ],
+  },
+  {
+    slugKey: 'web-development-domlur-bengaluru',
+    pageName: 'Web Development Domlur Bengaluru',
+    primaryKeyword: 'Web Development Domlur Bengaluru',
+    relatedKeywords: [
+      'website design company domlur bangalore',
+      'web designer near egl domlur',
+      'corporate website developer domlur',
+      'business website domlur bengaluru',
+    ],
+    cluster: 'Micro-Locations',
+    areaFocus: 'Domlur & Intermediate Ring Road, Bengaluru',
+    audience: 'corporate offices, consulting firms, clinics, and boutiques around Domlur Flyover & EGL',
+    localHook:
+      'Located between Shivajinagar, Indiranagar, and Koramangala, Domlur firms serve tech campuses and central Bengaluru clients who expect sharp web presence.',
+    valueAngle:
+      'Fast, minimalist corporate and service websites engineered for Domlur businesses under our flat ₹9,999 plan.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Editorial-grade business website tailored to corporate and local buyers',
+      'On-page SEO tuned for Domlur & Central-East Bengaluru searches',
+      'Clean enquiry flow and fast loading across all screen sizes',
+      'Full technical SEO setup and 100% website ownership',
+    ],
+  },
+  {
+    slugKey: 'website-designer-bellandur-bengaluru',
+    pageName: 'Website Designer Bellandur Bengaluru',
+    primaryKeyword: 'Website Designer Bellandur Bengaluru',
+    relatedKeywords: [
+      'website developer bellandur bangalore',
+      'web design agency outer ring road bellandur',
+      'clinic and startup website bellandur',
+      'affordable web design bellandur bengaluru',
+    ],
+    cluster: 'Micro-Locations',
+    areaFocus: 'Bellandur & Sarjapur ORR, Bengaluru',
+    audience: 'apartment-corridor clinics, fitness studios, startups, and local service brands in Bellandur',
+    localHook:
+      'High-density residential and IT corridors in Bellandur generate massive daily "near me" Google searches for healthcare, retail, and home services.',
+    valueAngle:
+      'Mobile-first websites built to rank in Bellandur local searches and capture steady enquiries 24/7 for ₹9,999.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Up to 5 custom mobile-friendly pages focused on clarity and trust',
+      'Local SEO and schema configured for Bellandur & ORR Bengaluru',
+      'Built-in enquiry capture with clean validation and instant confirmation',
+      'SSL, robots.txt, dynamic sitemap, and Search Console indexing',
+    ],
+  },
+  {
+    slugKey: 'optical-and-eyewear-store-website-shivajinagar',
+    pageName: 'Optical and Eyewear Store Website Shivajinagar',
+    primaryKeyword: 'Optical and Eyewear Store Website Shivajinagar',
+    relatedKeywords: [
+      'optician website design bengaluru',
+      'eyewear showroom website commercial street',
+      'eye clinic and optical store website bangalore',
+      'spectacles shop website design',
+    ],
+    cluster: 'Bengaluru Industries',
+    areaFocus: 'Shivajinagar & Commercial Street, Bengaluru',
+    audience: 'optical showrooms, eyewear boutiques, contact lens dealers, and eye-testing clinics around Shivajinagar',
+    localHook:
+      'Shoppers looking for frames, lenses, or eye testing near Shivajinagar and Commercial Street check Google to compare brands and store credibility before visiting.',
+    valueAngle:
+      'Clean, visual optical store websites showcasing frame collections, eye-check services, and store location for ₹9,999.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Frame category showcase, lens options, and eye-test booking enquiry form',
+      'Local SEO targeting optical and eyewear searches in Shivajinagar & Bengaluru',
+      'Fast mobile-friendly layout optimized for crisp product photography',
+      'LocalBusiness schema, SSL, and Google Search Console setup',
+    ],
+  },
+  {
+    slugKey: 'tailoring-and-menswear-website-commercial-street',
+    pageName: 'Tailoring and Menswear Website Commercial Street',
+    primaryKeyword: 'Tailoring and Menswear Website Commercial Street',
+    relatedKeywords: [
+      'bespoke tailor website design bengaluru',
+      'menswear showroom website shivajinagar',
+      'wedding suit and sherwani website bangalore',
+      'custom tailoring studio website design',
+    ],
+    cluster: 'Bengaluru Industries',
+    areaFocus: 'Commercial Street & Shivajinagar, Bengaluru',
+    audience: 'bespoke tailors, wedding suit makers, ethnic menswear showrooms, and fabric houses near Commercial Street',
+    localHook:
+      'Commercial Street and Shivajinagar are Bengaluru’s premier destinations for custom suits, sherwanis, and fine fabrics—and grooms search Google weeks before visiting.',
+    valueAngle:
+      'Sharp, gallery-led tailoring and menswear websites that showcase craftsmanship and capture fitting enquiries for ₹9,999.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Visual lookbook for suits, ethnic wear, fabrics, and custom tailoring',
+      'Measurement & fitting appointment enquiry form on mobile and desktop',
+      'Local SEO targeting Commercial Street & Shivajinagar menswear buyers',
+      'Fast loading pages, SSL security, and full ownership',
+    ],
+  },
+  {
+    slugKey: 'photography-studio-website-design-bengaluru',
+    pageName: 'Photography Studio Website Design Bengaluru',
+    primaryKeyword: 'Photography Studio Website Design Bengaluru',
+    relatedKeywords: [
+      'wedding photographer website design shivajinagar',
+      'product photography portfolio website bangalore',
+      'videography studio website bengaluru',
+      'photo studio website developer',
+    ],
+    cluster: 'Bengaluru Industries',
+    areaFocus: 'Shivajinagar & Bengaluru',
+    audience: 'wedding photographers, portrait studios, product photography teams, and film-making collectives in Bengaluru',
+    localHook:
+      'Clients booking wedding, maternity, or commercial shoots want a fast, uncluttered portfolio website—not compressed social media grids.',
+    valueAngle:
+      'High-clarity portfolio websites engineered for crisp image presentation and fast date-availability enquiries for ₹9,999.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Curated gallery sections organized by wedding, portrait, or commercial work',
+      'Shoot date and package enquiry form tailored for mobile clients',
+      'Local SEO targeting Bengaluru photography & studio searches',
+      'Optimized image delivery, SSL, sitemap, and Search Console setup',
+    ],
+  },
+  {
+    slugKey: 'physiotherapy-clinic-website-design-bengaluru',
+    pageName: 'Physiotherapy Clinic Website Design Bengaluru',
+    primaryKeyword: 'Physiotherapy Clinic Website Design Bengaluru',
+    relatedKeywords: [
+      'physio center website developer shivajinagar',
+      'sports rehab clinic website design bangalore',
+      'home physiotherapy booking website bengaluru',
+      'rehabilitation clinic seo website',
+    ],
+    cluster: 'Bengaluru Industries',
+    areaFocus: 'Shivajinagar & Bengaluru',
+    audience: 'physiotherapy clinics, sports rehabilitation centers, chiropractors, and home-visit physiotherapists',
+    localHook:
+      'Patients dealing with back pain, post-surgery rehab, or sports injuries search Google for trustworthy nearby physiotherapists with clear treatment details.',
+    valueAngle:
+      'Calm, reassuring physiotherapy clinic websites explaining treatments clearly and capturing consultation requests for ₹9,999.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Clear treatment pages for ortho, neuro, sports rehab, and home visits',
+      'Appointment & home-consultation enquiry form built for easy mobile use',
+      'Healthcare local SEO targeting Shivajinagar & Bengaluru patients',
+      'Medical-friendly readable typography, SSL, and sitemap indexing',
+    ],
+  },
+  {
+    slugKey: 'pet-clinic-and-grooming-website-bengaluru',
+    pageName: 'Pet Clinic and Grooming Website Bengaluru',
+    primaryKeyword: 'Pet Clinic and Grooming Website Bengaluru',
+    relatedKeywords: [
+      'veterinary clinic website design bengaluru',
+      'pet grooming salon website developer bangalore',
+      'pet shop website design shivajinagar',
+      'dog boarding and vet website bengaluru',
+    ],
+    cluster: 'Bengaluru Industries',
+    areaFocus: 'Shivajinagar & Bengaluru',
+    audience: 'veterinary clinics, pet grooming parlors, pet supply stores, and dog boarding facilities across Bengaluru',
+    localHook:
+      'Pet parents in Bengaluru carefully research vets, groomers, and boarding services on Google before trusting someone with their pets.',
+    valueAngle:
+      'Warm, clean pet clinic and grooming websites showcasing care standards, services, and appointment enquiry forms for ₹9,999.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Service pages for consultations, vaccinations, grooming, and pet supplies',
+      'Direct appointment and grooming slot enquiry form',
+      'Local SEO tuned for Bengaluru veterinary and pet care searches',
+      'Fast mobile loading, schema markup, and Search Console setup',
+    ],
+  },
+  {
+    slugKey: 'preschool-and-daycare-website-design-bengaluru',
+    pageName: 'Preschool and Daycare Website Design Bengaluru',
+    primaryKeyword: 'Preschool and Daycare Website Design Bengaluru',
+    relatedKeywords: [
+      'montessori website design shivajinagar',
+      'play school website developer bengaluru',
+      'daycare center website design bangalore',
+      'kindergarten admissions website',
+    ],
+    cluster: 'Bengaluru Industries',
+    areaFocus: 'Shivajinagar & Bengaluru',
+    audience: 'preschools, Montessori houses, play schools, and child daycare centers across Bengaluru neighborhoods',
+    localHook:
+      'Young parents compare curriculum, safety standards, and campus details on Google before scheduling a school visit for their child.',
+    valueAngle:
+      'Trustworthy, parent-friendly preschool and daycare websites highlighting programs and capturing admissions enquiries for ₹9,999.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Age-group program breakdown, safety highlights, and campus overview',
+      'Admissions & school tour enquiry form optimized for parents on mobile',
+      'Local SEO targeting neighborhood preschool and daycare searches',
+      'Fast loading speeds, SSL security, and XML sitemap setup',
+    ],
+  },
+  {
+    slugKey: 'packers-and-movers-website-design-bengaluru',
+    pageName: 'Packers and Movers Website Design Bengaluru',
+    primaryKeyword: 'Packers and Movers Website Design Bengaluru',
+    relatedKeywords: [
+      'relocation company website design shivajinagar',
+      'logistics and transport website developer bangalore',
+      'home shifting service website bengaluru',
+      'courier and cargo website design',
+    ],
+    cluster: 'Bengaluru Industries',
+    areaFocus: 'Shivajinagar & Bengaluru',
+    audience: 'packers and movers, house shifting services, office relocators, and local transport agencies in Bengaluru',
+    localHook:
+      'Families and offices relocating within Bengaluru avoid sketchy listings and book movers who have a transparent, professional business website.',
+    valueAngle:
+      'High-trust relocation websites with clear shifting checklists and quick move-quote forms built to rank locally for ₹9,999.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Service pages for local shifting, intercity moving, office relocation, and storage',
+      'Quick moving-estimate enquiry form capturing origin, destination, and size',
+      'Local SEO targeting Bengaluru packers and movers searches',
+      'SSL, LocalBusiness schema, dynamic sitemap, and full ownership',
+    ],
+  },
+  {
+    slugKey: 'pest-control-website-design-bengaluru',
+    pageName: 'Pest Control Website Design Bengaluru',
+    primaryKeyword: 'Pest Control Website Design Bengaluru',
+    relatedKeywords: [
+      'termite and pest control website shivajinagar',
+      'deep cleaning service website design bangalore',
+      'home sanitization website developer bengaluru',
+      'local home services seo website',
+    ],
+    cluster: 'Bengaluru Industries',
+    areaFocus: 'Shivajinagar & Bengaluru',
+    audience: 'pest control operators, termite treatment specialists, and home/office deep-cleaning companies in Bengaluru',
+    localHook:
+      'Homeowners and restaurants facing urgent pest or cleaning needs search Google on mobile and book the first credible local provider they find.',
+    valueAngle:
+      'Fast-loading, conversion-focused pest control and home service websites built to rank locally and capture urgent enquiries for ₹9,999.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Clear service pages for termite, cockroach, bed-bug, and commercial treatments',
+      'Fast mobile enquiry form for immediate inspection and quote requests',
+      'Local SEO tuned for Shivajinagar & Bengaluru home-service searches',
+      'SSL security, schema markup, and Google Search Console setup',
+    ],
+  },
+  {
+    slugKey: 'hardware-and-sanitaryware-website-shivajinagar',
+    pageName: 'Hardware and Sanitaryware Website Shivajinagar',
+    primaryKeyword: 'Hardware and Sanitaryware Website Shivajinagar',
+    relatedKeywords: [
+      'tiles and bath fittings website bengaluru',
+      'building materials showroom website shivajinagar',
+      'plywood and hardware dealer website bangalore',
+      'sanitaryware catalog website design',
+    ],
+    cluster: 'Bengaluru Industries',
+    areaFocus: 'Shivajinagar & Central Bengaluru',
+    audience: 'hardware dealers, tile showrooms, sanitaryware outlets, paint shops, and plywood suppliers around Shivajinagar',
+    localHook:
+      'Architects, contractors, and homeowners renovating in Bengaluru check Google for reliable hardware, tiles, and sanitaryware suppliers before sourcing.',
+    valueAngle:
+      'Clean product-category websites for hardware and sanitaryware dealers to display brands stocked and win bulk trade enquiries for ₹9,999.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Organized category showcase for tiles, bath fittings, paints, and hardware',
+      'Contractor and retail bulk quote enquiry form on every page',
+      'Local SEO targeting Shivajinagar & Bengaluru building material searches',
+      'Fast mobile performance, SSL, and complete website ownership',
+    ],
+  },
+  {
+    slugKey: 'solar-and-electrical-company-website-bengaluru',
+    pageName: 'Solar and Electrical Company Website Bengaluru',
+    primaryKeyword: 'Solar and Electrical Company Website Bengaluru',
+    relatedKeywords: [
+      'rooftop solar installer website design bangalore',
+      'electrical contractor website developer shivajinagar',
+      'inverter and ups dealer website bengaluru',
+      'clean energy company website design',
+    ],
+    cluster: 'Bengaluru Industries',
+    areaFocus: 'Shivajinagar & Bengaluru',
+    audience: 'rooftop solar EPC installers, electrical contractors, UPS/inverter dealers, and EV charger installers',
+    localHook:
+      'Homeowners and commercial buildings exploring rooftop solar or electrical upgrades shortlist certified local installers with clear technical websites.',
+    valueAngle:
+      'Credible, informative solar and electrical service websites built to explain savings clearly and capture site-survey enquiries for ₹9,999.',
+    priceRange: '₹9,999',
+    timeline: '5 – 7 business days',
+    deliverables: [
+      'Clear service pages for residential solar, commercial EPC, and electrical works',
+      'Site-survey and quote enquiry form built for high lead conversion',
+      'Local SEO targeting Bengaluru solar and electrical contractor searches',
+      'Technical schema, SSL, XML sitemap, and Search Console setup',
+    ],
+  },
 ];
 
-// Verify programmatically that RAW_100_SLUGS has 100 entries.
+const BRAND_META_NAME = 'DeccanGrid';
+
 function buildMetaDescription(seed: RawSlugSeed): string {
-  const base = `Looking for ${seed.primaryKeyword}? ${SITE_CONFIG.businessName} in Shivajinagar, Bengaluru delivers fast, SEO-ready websites that convert local traffic. Request a free quote.`;
+  const base = `Looking for ${seed.primaryKeyword}? Fast, mobile-friendly ₹9,999 websites & local SEO in Shivajinagar, Bengaluru | ${BRAND_META_NAME}`;
   if (base.length <= 158) return base;
-  const shorter = `Need ${seed.primaryKeyword}? ${SITE_CONFIG.businessName} in Shivajinagar, Bengaluru builds fast, SEO-friendly websites for local clients. Get a free quote today.`;
+  const shorter = `${seed.primaryKeyword} in Shivajinagar, Bengaluru. Fast mobile websites & local SEO for ₹9,999 | ${BRAND_META_NAME}`;
   if (shorter.length <= 158) return shorter;
-  return `${seed.primaryKeyword} by ${SITE_CONFIG.businessName}, Shivajinagar Bengaluru. Fast, mobile-first web design & local SEO built to convert. Request a quote.`;
+  return `${seed.primaryKeyword} — fast SEO-ready websites in Bengaluru for ₹9,999 | ${BRAND_META_NAME}`;
 }
 
 const SINGLE_PLAN_PRICE = '₹9,999';
@@ -3313,7 +3835,7 @@ export const SEO_100_PAGES: SeoPageRecord[] = RAW_100_SLUGS.map((seed, idx) => (
   priority: idx < 3 ? 0.95 : idx < 10 ? 0.9 : 0.8,
   primaryKeyword: seed.primaryKeyword,
   relatedKeywords: seed.relatedKeywords,
-  metaTitle: `${seed.primaryKeyword} | ${SITE_CONFIG.businessName}`,
+  metaTitle: `${seed.primaryKeyword} | ${BRAND_META_NAME}`,
   metaDescription: buildMetaDescription(seed),
   h1: seed.primaryKeyword,
   heroSummary: seed.valueAngle,
@@ -3348,8 +3870,8 @@ export const CORE_WEBSITE_PAGES: SeoPageRecord[] = [
       'SEO Services in Shivajinagar',
       'Website Development Company Bengaluru',
     ],
-    metaTitle: `Website Developer in Shivajinagar | ${SITE_CONFIG.businessName}`,
-    metaDescription: `Get a complete, mobile-friendly, SEO-ready business website in Shivajinagar, Bengaluru for ₹9,999. Built to rank on Google and bring daily local enquiries.`,
+    metaTitle: `Website Developer in Shivajinagar | ${BRAND_META_NAME}`,
+    metaDescription: `Get a complete, mobile-friendly, SEO-ready business website in Shivajinagar, Bengaluru for ₹9,999. Built to rank on Google and bring enquiries | ${BRAND_META_NAME}`,
     h1: 'Complete business website for ₹9,999 — built to rank in Shivajinagar',
     heroSummary:
       'Take your shop, clinic, office, or local brand online with a fast, mobile-friendly website engineered to show up on Google across Shivajinagar, Commercial Street, and Bengaluru.',
@@ -3415,8 +3937,8 @@ export const CORE_WEBSITE_PAGES: SeoPageRecord[] = [
       'Local SEO Services Shivajinagar',
       'Digital Marketing Agency Shivajinagar',
     ],
-    metaTitle: `Web Development Services Shivajinagar | ${SITE_CONFIG.businessName}`,
-    metaDescription: `Explore custom website design, e-commerce development, local SEO, and Google Maps ranking services in Shivajinagar, Bengaluru by ${SITE_CONFIG.businessName}.`,
+    metaTitle: `Web Development Services Shivajinagar | ${BRAND_META_NAME}`,
+    metaDescription: `One simple ₹9,999 website design and local SEO plan in Shivajinagar, Bengaluru — mobile-friendly pages, Google SEO, and direct enquiry capture | ${BRAND_META_NAME}`,
     h1: 'Web Design, Engineering & Local SEO Services in Shivajinagar',
     heroSummary:
       'Focused digital services built to deliver measurable enquiries for Bengaluru shops, clinics, offices, and growing D2C brands.',
@@ -3476,8 +3998,8 @@ export const CORE_WEBSITE_PAGES: SeoPageRecord[] = [
       'Shivajinagar SEO success stories',
       'Local web agency portfolio',
     ],
-    metaTitle: `Website Design Portfolio Bengaluru | ${SITE_CONFIG.businessName}`,
-    metaDescription: `Explore website design and local SEO solutions for Commercial Street boutiques, Bengaluru clinics, restaurants, and local businesses by ${SITE_CONFIG.businessName}.`,
+    metaTitle: `Website Design Portfolio Bengaluru | ${BRAND_META_NAME}`,
+    metaDescription: `Explore website design and local SEO solutions for Commercial Street boutiques, Bengaluru clinics, restaurants, and local businesses | ${BRAND_META_NAME}`,
     h1: 'Website Solutions Built for Bengaluru Businesses',
     heroSummary:
       'Clean, fast digital storefronts, booking websites, and local SEO solutions tailored for Shivajinagar and central Bengaluru industries.',
@@ -3536,9 +4058,9 @@ export const CORE_WEBSITE_PAGES: SeoPageRecord[] = [
       'Local SEO Services Shivajinagar',
       'Central Bengaluru Web Design Services',
     ],
-    metaTitle: `Shivajinagar Bengaluru Web Design Areas | ${SITE_CONFIG.businessName}`,
-    metaDescription: `Browse all 120 dedicated website design, web development, local SEO, and industry landing pages serving Shivajinagar, Commercial Street, Infantry Road, and Bengaluru.`,
-    h1: '120 Dedicated Local SEO & Web Design Guides for Shivajinagar & Bengaluru',
+    metaTitle: `Shivajinagar Bengaluru Web Design Areas | ${BRAND_META_NAME}`,
+    metaDescription: `Browse all 140 dedicated website design, web development, local SEO, and Bengaluru industry pages serving Shivajinagar & central Bengaluru | ${BRAND_META_NAME}`,
+    h1: '140 Dedicated Local SEO & Web Design Guides for Shivajinagar & Bengaluru',
     heroSummary:
       'Explore every neighborhood, web technology, local SEO service, and Bengaluru business vertical we serve from our Shivajinagar studio.',
     areaFocus: 'Shivajinagar & All Central Bengaluru Neighborhoods',
@@ -3546,10 +4068,10 @@ export const CORE_WEBSITE_PAGES: SeoPageRecord[] = [
     timeline: 'Live directory',
     deliverables: [
       '15 Core Shivajinagar Web Design & Development Pages',
-      '35 Hyper-Local Micro-Location Pages Across Shivajinagar & Bengaluru',
+      '45 Hyper-Local Micro-Location Pages Across Shivajinagar & Bengaluru',
       '20 Specialized Web Engineering & E-Commerce Service Pages',
       '15 Local SEO, Maps & Digital Growth Pages',
-      '27 Bengaluru Industry Vertical Pages + 8 Pricing & Hiring Guides',
+      '37 Bengaluru Industry Vertical Pages + 8 Pricing & Hiring Guides',
     ],
     sections: [
       {
@@ -3598,8 +4120,8 @@ export const CORE_WEBSITE_PAGES: SeoPageRecord[] = [
       'Local Bengaluru Web Engineers',
       'Trusted SEO Agency Shivajinagar',
     ],
-    metaTitle: `About Website Design Company Shivajinagar | ${SITE_CONFIG.businessName}`,
-    metaDescription: `Learn about ${SITE_CONFIG.businessName} in Shivajinagar, Bengaluru — custom website design, development, and local SEO built for neighborhood businesses.`,
+    metaTitle: `About Website Design Company Shivajinagar | ${BRAND_META_NAME}`,
+    metaDescription: `Learn about DeccanGrid in Shivajinagar, Bengaluru — custom ₹9,999 website design, development, and local SEO for neighborhood businesses | ${BRAND_META_NAME}`,
     h1: 'A Local Web Studio Built for Real Business Results',
     heroSummary:
       'We help Shivajinagar and central Bengaluru businesses replace dated websites with fast, search-ready digital storefronts.',
@@ -3653,8 +4175,8 @@ export const CORE_WEBSITE_PAGES: SeoPageRecord[] = [
       'Website enquiry Shivajinagar Bengaluru',
       'Hire web developer Shivajinagar',
     ],
-    metaTitle: `Contact Website Designer Shivajinagar | ${SITE_CONFIG.businessName}`,
-    metaDescription: `Contact ${SITE_CONFIG.businessName} in Shivajinagar, Bengaluru for a free website design quote or local SEO audit.`,
+    metaTitle: `Contact Website Designer Shivajinagar | ${BRAND_META_NAME}`,
+    metaDescription: `Contact DeccanGrid in Shivajinagar, Bengaluru for our ₹9,999 website design plan or a free local SEO quote | ${BRAND_META_NAME}`,
     h1: 'Start Your Website or Local SEO Project in Shivajinagar',
     heroSummary:
       'Share your business details below for a clear fixed-scope INR estimate.',

@@ -22,7 +22,8 @@ export async function generateMetadata({
 
   if (!page || page.isCoreRoute || page.status !== 'live') {
     return {
-      title: `Page Not Found | ${SITE_CONFIG.businessName}`,
+      title: 'Page Not Found | DeccanGrid',
+      description: 'The requested page could not be found on our Shivajinagar web design site | DeccanGrid',
       robots: { index: false, follow: false },
     };
   }
