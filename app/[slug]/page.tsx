@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Check, MapPin } from 'lucide-react';
+import { Building2, Check } from 'lucide-react';
 import { getPageBySlugKey } from '@/lib/seo-store';
 import { SITE_CONFIG, safeJsonLd } from '@/lib/site-config';
 import { resolveSiteUrl } from '@/lib/server-url';
@@ -22,8 +22,9 @@ export async function generateMetadata({
 
   if (!page || page.isCoreRoute || page.status !== 'live') {
     return {
-      title: 'Page Not Found | DeccanGrid',
-      description: 'The requested page could not be found on our Shivajinagar web design site | DeccanGrid',
+      title: 'Page Not Found | DeccanGrid Studio',
+      description:
+        'The requested real estate guide could not be found on our website | DeccanGrid Studio',
       robots: { index: false, follow: false },
     };
   }
@@ -43,7 +44,7 @@ export async function generateMetadata({
       ? { index: true, follow: true }
       : { index: false, follow: false },
     openGraph: {
-      type: 'website',
+      type: 'article',
       url: canonicalUrl,
       siteName: SITE_CONFIG.businessName,
       title: page.metaTitle,
@@ -57,7 +58,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function SeoLandingPage({ params }: SlugPageProps) {
+export default async function SeoBlogLandingPage({ params }: SlugPageProps) {
   const { slug } = await params;
   const page = getPageBySlugKey(slug);
 
@@ -68,27 +69,28 @@ export default async function SeoLandingPage({ params }: SlugPageProps) {
   const siteUrl = await resolveSiteUrl();
   const canonicalUrl = `${siteUrl}${page.slug}`;
 
-  const serviceSchema = {
+  const articleSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: page.primaryKeyword,
+    '@type': 'Article',
+    headline: page.h1,
     description: page.metaDescription,
-    url: canonicalUrl,
-    areaServed: {
-      '@type': 'Place',
-      name: `${page.areaFocus}, Bengaluru, Karnataka`,
-    },
-    provider: {
-      '@type': 'ProfessionalService',
-      '@id': `${siteUrl}/#localbusiness`,
+    mainEntityOfPage: canonicalUrl,
+    dateModified: page.lastModified,
+    datePublished: page.lastModified,
+    author: {
+      '@type': 'Organization',
       name: SITE_CONFIG.businessName,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: SITE_CONFIG.address.locality,
-        addressRegion: SITE_CONFIG.address.region,
-        postalCode: SITE_CONFIG.address.postalCode,
-        addressCountry: SITE_CONFIG.address.country,
-      },
+      url: siteUrl,
+    },
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: SITE_CONFIG.businessName,
+      url: siteUrl,
+    },
+    about: {
+      '@type': 'Thing',
+      name: page.primaryKeyword,
     },
   };
 
@@ -100,7 +102,7 @@ export default async function SeoLandingPage({ params }: SlugPageProps) {
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Areas & Services',
+        name: 'Realtor SEO Blog',
         item: `${siteUrl}/locations`,
       },
       {
@@ -132,7 +134,7 @@ export default async function SeoLandingPage({ params }: SlugPageProps) {
     <div className="bg-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(serviceSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(articleSchema) }}
       />
       <script
         type="application/ld+json"
@@ -145,7 +147,7 @@ export default async function SeoLandingPage({ params }: SlugPageProps) {
         />
       )}
 
-      {/* Compact Clean Header */}
+      {/* Clean SEO Blog Header */}
       <section className="border-b border-slate-200 py-10 lg:py-14">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           <nav
@@ -172,23 +174,27 @@ export default async function SeoLandingPage({ params }: SlugPageProps) {
           </p>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-500 pt-1 tabular-nums">
-            <span className="font-medium text-slate-900">{page.priceRange}</span>
+            <span className="font-medium text-slate-900">
+              Website Plan: {page.priceRange}
+            </span>
             <span aria-hidden="true">·</span>
-            <span>{page.timeline}</span>
+            <span>Launch: {page.timeline}</span>
             <span aria-hidden="true">·</span>
-            <span>{page.areaFocus}</span>
+            <span>Focus: {page.areaFocus}</span>
+            <span aria-hidden="true">·</span>
+            <span>Updated {page.lastModified}</span>
           </div>
         </div>
       </section>
 
-      {/* Main Content + Compact Enquiry Form */}
+      {/* Main Blog Content + Compact Sticky Enquiry Form */}
       <section className="py-12 lg:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-7 space-y-10">
-            {/* Deliverables */}
+          <article className="lg:col-span-7 space-y-10">
+            {/* Key Deliverables / Takeaways */}
             <div className="space-y-3">
               <h2 className="font-display text-xl font-bold text-slate-950">
-                What’s Included
+                Key Highlights &amp; Deliverables
               </h2>
               <ul className="space-y-2.5 text-sm text-slate-700">
                 {page.deliverables.map((item) => (
@@ -200,7 +206,7 @@ export default async function SeoLandingPage({ params }: SlugPageProps) {
               </ul>
             </div>
 
-            {/* Concise H2 / H3 Editorial Copy */}
+            {/* Natural SEO Blog Sections (H2 / H3) */}
             {page.sections.map((section) => (
               <div key={section.h2} className="space-y-3.5 pt-6 border-t border-slate-200">
                 <h2 className="font-display text-xl font-bold text-slate-950">
@@ -208,8 +214,8 @@ export default async function SeoLandingPage({ params }: SlugPageProps) {
                 </h2>
                 {section.paragraphs.map((p) => (
                   <p
-                    key={p.slice(0, 40)}
-                    className="text-sm text-slate-600 leading-relaxed"
+                    key={p.slice(0, 48)}
+                    className="text-sm sm:text-[15px] text-slate-600 leading-relaxed"
                   >
                     {p}
                   </p>
@@ -231,20 +237,20 @@ export default async function SeoLandingPage({ params }: SlugPageProps) {
               </div>
             ))}
 
-            {/* Short FAQs */}
+            {/* FAQs */}
             {page.faqs.length > 0 && (
               <div className="pt-6 border-t border-slate-200 space-y-4">
                 <h2 className="font-display text-xl font-bold text-slate-950">
-                  Common Questions
+                  Frequently Asked Questions
                 </h2>
                 <SeoFaqAccordion faqs={page.faqs} />
               </div>
             )}
 
-            {/* Clean Internal Links */}
+            {/* Contextual Internal Links */}
             <div className="pt-6 border-t border-slate-200 space-y-3">
               <h2 className="font-display text-base font-semibold text-slate-950">
-                Related Shivajinagar &amp; Bengaluru Services
+                Related Real Estate Web Design &amp; SEO Guides
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
                 {page.internalLinks.map((link) => (
@@ -258,10 +264,10 @@ export default async function SeoLandingPage({ params }: SlugPageProps) {
                 ))}
               </div>
             </div>
-          </div>
+          </article>
 
           {/* Right Sidebar Enquiry */}
-          <div id="page-enquiry" className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+          <aside id="page-enquiry" className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
             <EnquiryForm
               sourceSlug={page.slug}
               defaultArea={page.areaFocus}
@@ -270,10 +276,12 @@ export default async function SeoLandingPage({ params }: SlugPageProps) {
             />
 
             <p className="px-1 flex items-start gap-2 text-xs text-slate-500">
-              <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
-              <span>Serving {SITE_CONFIG.address.full} &amp; nearby Bengaluru areas</span>
+              <Building2 className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
+              <span>
+                {SITE_CONFIG.businessName} · {SITE_CONFIG.focusLabel}
+              </span>
             </p>
-          </div>
+          </aside>
         </div>
       </section>
     </div>

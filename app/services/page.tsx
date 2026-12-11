@@ -1,33 +1,32 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
-import { SITE_CONFIG } from '@/lib/site-config';
 import { resolveSiteUrl } from '@/lib/server-url';
 import EnquiryForm from '@/components/EnquiryForm';
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = await resolveSiteUrl();
   return {
-    title: 'Web Development Services Shivajinagar | DeccanGrid',
+    title: 'Realtor Website Design Services | DeccanGrid Studio',
     description:
-      'One simple ₹9,999 website design and local SEO plan in Shivajinagar, Bengaluru — mobile-friendly pages, Google SEO, and direct enquiry capture | DeccanGrid',
+      'One simple ₹9,999 real estate website and SEO plan for realtors and brokers — mobile-friendly pages, Google SEO, and direct lead capture | DeccanGrid Studio',
     alternates: { canonical: `${siteUrl}/services` },
   };
 }
 
 const PLAN_FEATURES = [
-  'Up to 5 clean, custom mobile-friendly business pages',
-  'Shivajinagar & Bengaluru local SEO + LocalBusiness schema',
-  'Fast loading speeds optimized for smartphones on 4G/5G',
-  'Working customer enquiry form & service area details',
+  'Up to 5 custom mobile-friendly real estate website pages',
+  'Real estate SEO structure, JSON-LD schema & clean URLs',
+  'Fast smartphone loading optimized for property buyers',
+  'Working buyer, seller & investor enquiry capture form',
   'SSL security, robots.txt, dynamic XML sitemap & Search Console',
   '100% ownership of your domain, files, and website code',
 ];
 
 const RELATED_PILLARS = [
-  { href: '/website-developer-in-shivajinagar', label: 'Website Developer in Shivajinagar' },
-  { href: '/website-design-company-shivajinagar', label: 'Website Design Company Shivajinagar' },
-  { href: '/seo-services-in-shivajinagar', label: 'SEO Services in Shivajinagar' },
+  { href: '/website-design-for-realtors', label: 'Website Design for Realtors' },
+  { href: '/seo-strategy-for-real-estate-agents', label: 'SEO Strategy for Real Estate Agents' },
+  { href: '/buyer-lead-generation-for-realtors', label: 'Buyer Lead Generation for Realtors' },
 ];
 
 export default function ServicesPage() {
@@ -36,13 +35,13 @@ export default function ServicesPage() {
       <section className="border-b border-slate-200 py-12 lg:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
           <p className="text-xs font-medium text-slate-500">
-            Pricing &amp; Deliverables · Shivajinagar, Bengaluru
+            Pricing &amp; Deliverables · Real Estate Website Plan
           </p>
           <h1 className="font-display font-bold tracking-tight text-slate-950 text-balance text-[clamp(1.9rem,3.4vw,2.9rem)] leading-[1.12] max-w-2xl">
-            One simple ₹9,999 website plan — no confusing tiers
+            One simple ₹9,999 realtor website plan — no confusing tiers
           </h1>
           <p className="text-base text-slate-600 max-w-xl leading-relaxed">
-            Every Shivajinagar and Bengaluru business gets clean mobile design, local Google SEO setup, and full ownership for one straightforward flat price.
+            Every independent realtor, broker, property consultant, and developer gets clean mobile design, real estate SEO setup, and full ownership for one straightforward flat price.
           </p>
         </div>
       </section>
@@ -53,10 +52,10 @@ export default function ServicesPage() {
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 pb-6 border-b border-slate-200">
               <div>
                 <p className="text-xs font-medium text-slate-500">
-                  All-in-One Business Website Plan
+                  All-in-One Real Estate Website Plan
                 </p>
                 <h2 className="font-display text-2xl font-bold text-slate-950 mt-1">
-                  Complete Website + Local SEO
+                  Complete Realtor Website + Organic SEO
                 </h2>
               </div>
               <div className="sm:text-right">
@@ -107,7 +106,8 @@ export default function ServicesPage() {
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <EnquiryForm
             sourceSlug="/services"
-            heading="Book Your ₹9,999 Website"
+            defaultArea="Realtor Website Plan"
+            heading="Book Your ₹9,999 Realtor Website"
             compact
           />
         </div>

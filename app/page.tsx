@@ -1,140 +1,139 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Check, MapPin } from 'lucide-react';
-import { SITE_CONFIG } from '@/lib/site-config';
+import { ArrowRight, ArrowUpRight, Building2, Check } from 'lucide-react';
 import { resolveSiteUrl } from '@/lib/server-url';
 import EnquiryForm from '@/components/EnquiryForm';
-import heroStudioImg from '@/src/assets/images/hero_bengaluru_studio_1796848962242.jpg';
-import benefitLocalDiscoveryImg from '@/src/assets/images/case_commercial_street_1796848961617.jpg';
+import heroRealtorImg from '@/src/assets/images/realtor_hero_architecture_1797023209486.jpg';
+import benefitSearchImg from '@/src/assets/images/realtor_property_listing_desk_1797023209467.jpg';
 import benefit247Img from '@/src/assets/images/benefit_247_business_enquiries_1796879775070.jpg';
 import benefitCredibilityImg from '@/src/assets/images/benefit_brand_credibility_desk_1796879775922.jpg';
 import benefitMobileImg from '@/src/assets/images/benefit_mobile_first_speed_1796879776981.jpg';
-import packageShowcaseImg from '@/src/assets/images/case_restaurant_dining_1796848962459.jpg';
+import studioShowcaseImg from '@/src/assets/images/hero_bengaluru_studio_1796848962242.jpg';
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = await resolveSiteUrl();
   return {
-    title: 'Website Developer in Shivajinagar | DeccanGrid',
+    title: 'Real Estate Website Design for Realtors | DeccanGrid Studio',
     description:
-      'Get a complete, mobile-friendly, SEO-ready business website in Shivajinagar, Bengaluru for ₹9,999. Built to rank on Google and bring enquiries | DeccanGrid',
+      'Get a complete, mobile-friendly, SEO-ready real estate website for ₹9,999. Built for realtors, brokers, and property advisors to win leads | DeccanGrid Studio',
     alternates: { canonical: siteUrl },
     openGraph: {
-      title: 'Website Developer in Shivajinagar | DeccanGrid',
+      title: 'Real Estate Website Design for Realtors | DeccanGrid Studio',
       description:
-        'Complete business website design in Shivajinagar, Bengaluru for ₹9,999 — fast mobile pages, local Google SEO, and direct enquiry capture | DeccanGrid',
+        'Complete ₹9,999 real estate website design for realtors — fast mobile pages, organic realtor SEO, and 24/7 buyer & seller lead capture | DeccanGrid Studio',
       url: siteUrl,
     },
   };
 }
 
-const WEBSITE_BENEFITS = [
+const REALTOR_BENEFITS = [
   {
     num: '01',
-    label: 'Local Google Visibility',
-    title: 'Get found first when Shivajinagar customers search Google',
+    label: 'Organic Google Visibility',
+    title: 'Rank on Google directly instead of renting shared portal leads',
     description:
-      'Before visiting a shop, clinic, or office around Shivajinagar, Commercial Street, or Infantry Road, customers check Google on their phones. A clean SEO-ready website helps your business appear right when nearby buyers are ready to enquire.',
+      'Home buyers, sellers, and property investors search Google before picking a realtor. A clean, SEO-structured website helps your brokerage appear organically when motivated prospects look for representation—without paying per click forever.',
     points: [
-      'Structured for Shivajinagar & Bengaluru local Google searches',
-      'Connects cleanly with your Google Business Profile and Maps',
+      'Engineered with real estate schema, clean URLs, and search-intent headings',
+      'Attract exclusive organic leads instead of sharing portal inquiries with rivals',
     ],
-    image: benefitLocalDiscoveryImg,
-    alt: 'Local retail showroom in Commercial Street and Shivajinagar attracting nearby customers via Google search',
-    href: '/seo-services-in-shivajinagar',
-    linkText: 'SEO Services in Shivajinagar',
+    image: benefitSearchImg,
+    alt: 'Real estate advisor desk with architectural house floor plans, property keys, and clean tablet listing layout',
+    href: '/seo-strategy-for-real-estate-agents',
+    linkText: 'SEO Strategy for Real Estate Agents',
   },
   {
     num: '02',
-    label: '24/7 Lead Capture',
-    title: 'Receive business enquiries even after closing hours',
+    label: '24/7 Buyer & Seller Lead Capture',
+    title: 'Capture viewing requests and seller briefs even during site visits',
     description:
-      'Your shop or office may close in the evening, but customers keep searching late at night and on Sundays. Your website showcases your services, answers common questions, and collects customer enquiries around the clock.',
+      'Realtors spend hours at property tours, negotiations, and client meetings while buyers browse homes late at night. Your website explains your services clearly and collects qualified property inquiries around the clock.',
     points: [
-      'Built-in enquiry form captures customer requirements anytime',
-      'Never miss interested buyers during peak hours or holidays',
+      'Direct buyer, seller, and investor enquiry forms active 24/7',
+      'Zero missed opportunities while you are busy showing properties',
     ],
     image: benefit247Img,
-    alt: 'Bengaluru business owner reviewing incoming website customer enquiries on a laptop',
-    href: '/website-developer-in-shivajinagar',
-    linkText: 'Website Developer in Shivajinagar',
+    alt: 'Real estate advisor reviewing incoming buyer and seller website leads on a laptop',
+    href: '/buyer-lead-generation-for-realtors',
+    linkText: 'Buyer Lead Generation for Realtors',
   },
   {
     num: '03',
-    label: 'Brand Trust & Credibility',
-    title: 'Look established and trustworthy before a customer calls',
+    label: 'Instant Seller & Investor Trust',
+    title: 'Win exclusive listing mandates with architectural brand credibility',
     description:
-      'Buyers compare businesses online in seconds. Having your own clean, modern website builds immediate confidence—unlike relying only on social media pages or crowded listing directories filled with competitor ads.',
+      'Property owners evaluate your professionalism online in seconds before signing an exclusive mandate. Having your own minimalist, ad-free real estate website signals authority far better than a generic social link or crowded directory.',
     points: [
-      'Dedicated space to present your services, pricing, and location clearly',
-      'Zero competitor ads or distractions on your business pages',
+      'Showcase your real estate niche, process, and listings without competitor ads',
+      'Reinforce your brand name cleanly across every search snippet and page',
     ],
     image: benefitCredibilityImg,
-    alt: 'Clean modern business website displayed on a laptop and smartphone on a studio desk',
-    href: '/website-design-company-shivajinagar',
-    linkText: 'Website Design Company Shivajinagar',
+    alt: 'Minimalist real estate website displayed cleanly across laptop and smartphone on a modern desk',
+    href: '/website-design-for-realtors',
+    linkText: 'Website Design for Realtors',
   },
   {
     num: '04',
-    label: 'Mobile-First Speed',
-    title: 'Open fast on every phone and convert visitors smoothly',
+    label: 'Fast Mobile Property Experience',
+    title: 'Load rapidly on smartphones where property buyers actually browse',
     description:
-      'Most local Bengaluru customers browse on smartphones over 4G and 5G networks. We design lightweight, mobile-friendly pages that load quickly, stay easy to read on small screens, and guide visitors straight to your enquiry form.',
+      'Most home and commercial property searches happen on mobile devices between appointments. We engineer lightweight, responsive real estate pages that open smoothly on mobile data and guide visitors straight into booking a consultation.',
     points: [
-      'Responsive layout built for comfortable mobile browsing',
-      'Fast loading speed that keeps customers on your site',
+      'Mobile-first typography, thumb-friendly forms, and clean visual spacing',
+      'Fast page loading that keeps serious property prospects engaged',
     ],
     image: benefitMobileImg,
-    alt: 'Customer comfortably browsing a fast mobile-friendly business website on a smartphone',
-    href: '/web-development-services-shivajinagar',
-    linkText: 'Web Development Services Shivajinagar',
+    alt: 'Property buyer comfortably browsing a fast mobile-friendly realtor website on a smartphone',
+    href: '/mobile-first-website-design-for-realtors',
+    linkText: 'Mobile-First Website Design for Realtors',
   },
 ];
 
-const PACKAGE_INCLUSIONS = [
-  'Up to 5 custom mobile-friendly business pages',
-  'Shivajinagar & Bengaluru local SEO + schema setup',
-  'Fast-loading design optimized for smartphones',
-  'Direct customer enquiry form & location section',
-  'SSL security, robots.txt, sitemap & Search Console',
-  '100% ownership of your domain and website code',
+const PLAN_INCLUSIONS = [
+  'Up to 5 custom mobile-friendly real estate website pages',
+  'Real estate SEO structure, JSON-LD schema & clean URLs',
+  'Fast smartphone loading optimized for property buyers',
+  'Working buyer, seller & investor enquiry capture form',
+  'SSL security, robots.txt, dynamic sitemap & Search Console',
+  '100% ownership of your domain, files & website code',
 ];
 
-const QUICK_LOCAL_LINKS = [
-  { href: '/website-developer-in-shivajinagar', label: 'Website Developer in Shivajinagar' },
-  { href: '/website-design-company-shivajinagar', label: 'Website Design Company Shivajinagar' },
-  { href: '/web-development-services-shivajinagar', label: 'Web Development Services Shivajinagar' },
-  { href: '/website-designer-near-shivajinagar', label: 'Website Designer Near Shivajinagar' },
-  { href: '/digital-marketing-agency-shivajinagar', label: 'Digital Marketing Agency Shivajinagar' },
-  { href: '/website-developer-near-commercial-street', label: 'Website Developer Near Commercial Street' },
-  { href: '/affordable-website-design-bengaluru', label: 'Affordable Website Design Bengaluru' },
-  { href: '/website-development-company-bengaluru', label: 'Website Development Company Bengaluru' },
+const QUICK_REALTOR_GUIDES = [
+  { href: '/website-design-for-realtors', label: 'Website Design for Realtors' },
+  { href: '/website-design-for-luxury-real-estate-agents', label: 'Website Design for Luxury Real Estate Agents' },
+  { href: '/seo-strategy-for-real-estate-agents', label: 'SEO Strategy for Real Estate Agents' },
+  { href: '/buyer-lead-generation-for-realtors', label: 'Buyer Lead Generation for Realtors' },
+  { href: '/seller-lead-generation-for-listing-agents', label: 'Seller Lead Generation for Listing Agents' },
+  { href: '/affordable-9999-website-plan-for-realtors', label: 'Affordable ₹9,999 Website Plan for Realtors' },
+  { href: '/idx-and-mls-integration-guide-for-realtors', label: 'IDX and MLS Integration Guide for Realtors' },
+  { href: '/reducing-portal-dependence-for-real-estate-brokers', label: 'Reducing Portal Dependence for Real Estate Brokers' },
 ];
 
 export default function HomePage() {
   return (
     <div className="bg-white">
-      {/* 1. CLEAN HERO */}
+      {/* 1. CLEAN REALTOR HERO */}
       <section className="border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <p className="text-xs font-medium text-slate-500">
-                Shivajinagar, Bengaluru · Web Design &amp; Local SEO
+                Real Estate Web Design &amp; Realtor SEO · Built for Agents &amp; Brokers
               </p>
               <h1 className="font-display font-bold tracking-tight text-slate-950 text-balance leading-[1.08] text-[clamp(2.1rem,3.8vw,3.3rem)]">
-                Complete business website for{' '}
-                <span className="text-blue-700 tabular-nums">₹9,999</span> — built to rank in Shivajinagar
+                Complete real estate website for{' '}
+                <span className="text-blue-700 tabular-nums">₹9,999</span> — built to win buyers &amp; sellers
               </h1>
               <p className="text-base text-slate-600 leading-relaxed max-w-lg">
-                Take your shop, clinic, office, or local brand online with a fast, mobile-friendly website engineered to show up on Google across Shivajinagar, Commercial Street, and Bengaluru.
+                Give your real estate brand a fast, architectural website engineered to rank organically on Google and capture exclusive buyer, seller, and investor enquiries directly.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-1">
                 <a
                   href="#enquiry"
                   className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors whitespace-nowrap shrink-0"
                 >
-                  <span>Get Your ₹9,999 Website</span>
+                  <span>Get Your ₹9,999 Realtor Website</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
@@ -146,15 +145,15 @@ export default function HomePage() {
                 </a>
               </div>
               <p className="text-xs text-slate-500 pt-1 tabular-nums">
-                One simple ₹9,999 plan · Ready in 5–7 days · 100% domain &amp; website ownership
+                One simple ₹9,999 plan · Ready in 5–7 days · 100% domain &amp; code ownership
               </p>
             </div>
 
             <div className="lg:col-span-6">
               <div className="relative aspect-[16/10] w-full rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
                 <Image
-                  src={heroStudioImg}
-                  alt="DeccanGrid Studio web design workspace in Shivajinagar, Bengaluru"
+                  src={heroRealtorImg}
+                  alt="Modern architectural residence with a laptop showcasing a clean real estate property listing website"
                   fill
                   priority
                   referrerPolicy="no-referrer"
@@ -167,23 +166,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. WEBSITE BENEFITS — EXPLAINED WITH IMAGES */}
+      {/* 2. WEBSITE BENEFITS FOR REALTORS — EXPLAINED WITH IMAGES */}
       <section id="benefits" className="py-14 lg:py-20 border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-2xl space-y-2.5">
             <p className="text-xs font-medium text-slate-500">
-              Why Your Business Needs a Website
+              Why Every Realtor Needs Their Own Website
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 text-balance">
-              Four clear ways a website brings more customers to your business
+              Four ways a clean real estate website grows your commissions
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Whether you run a retail store, clinic, restaurant, or service firm in Bengaluru, here is how a clean website pays for itself every single month.
+              Whether you represent home buyers, luxury estates, commercial spaces, or new housing developments, owning your website turns organic search traffic into direct deal flow.
             </p>
           </div>
 
           <div className="divide-y divide-slate-200 border-t border-slate-200">
-            {WEBSITE_BENEFITS.map((item, idx) => {
+            {REALTOR_BENEFITS.map((item, idx) => {
               const isReversed = idx % 2 === 1;
               return (
                 <article
@@ -244,7 +243,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. ONLY ₹9,999 ALL-IN-ONE WEBSITE PLAN — VISUAL BREAKDOWN */}
+      {/* 3. ONLY ₹9,999 ALL-IN-ONE REALTOR WEBSITE PLAN */}
       <section id="pricing" className="py-14 lg:py-20 bg-slate-50 border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -253,7 +252,7 @@ export default function HomePage() {
                 One Simple, Transparent Plan
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
-                Everything included in our ₹9,999 website plan
+                Everything included in our ₹9,999 realtor website plan
               </h2>
             </div>
             <Link
@@ -269,8 +268,8 @@ export default function HomePage() {
             <div className="lg:col-span-5 flex flex-col justify-between bg-white border border-slate-200 rounded-lg overflow-hidden">
               <div className="relative aspect-[4/3] w-full bg-slate-100">
                 <Image
-                  src={packageShowcaseImg}
-                  alt="Local Bengaluru shop and hospitality business growing direct customer orders with a website"
+                  src={studioShowcaseImg}
+                  alt="DeccanGrid Studio real estate website design and SEO engineering desk"
                   fill
                   referrerPolicy="no-referrer"
                   sizes="(max-width: 1024px) 100vw, 42vw"
@@ -279,10 +278,10 @@ export default function HomePage() {
               </div>
               <div className="p-6 space-y-2">
                 <h3 className="font-display text-lg font-semibold text-slate-950">
-                  Built for shops, clinics, cafes &amp; local offices
+                  Built for independent realtors, brokers &amp; developers
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  Skip confusing tiers and hidden upsells. Launch a fast, professional site your customers can find directly on Google for one flat price.
+                  Stop paying steep recurring platform fees for generic agent templates. Own a fast, clean real estate website engineered for search rankings for one flat price.
                 </p>
               </div>
             </div>
@@ -292,7 +291,7 @@ export default function HomePage() {
                 <div className="flex flex-wrap items-baseline justify-between gap-4 pb-5 border-b border-slate-200">
                   <div>
                     <p className="text-xs font-medium text-slate-500">
-                      All-in-One Business Website Plan
+                      All-in-One Real Estate Website Plan
                     </p>
                     <p className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-slate-950 tabular-nums mt-1">
                       ₹9,999
@@ -304,11 +303,11 @@ export default function HomePage() {
                 </div>
 
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  No confusing packages or hidden lock-in. Just one clear plan designed for Shivajinagar and Bengaluru businesses that want a clean, credible website that ranks on Google.
+                  No confusing packages or hidden agency lock-in. Just one clear plan crafted for real estate professionals who want a credible website that ranks and brings direct leads.
                 </p>
 
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-slate-700 pt-1">
-                  {PACKAGE_INCLUSIONS.map((point) => (
+                  {PLAN_INCLUSIONS.map((point) => (
                     <li key={point} className="flex items-start gap-2.5">
                       <Check className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
                       <span>{point}</span>
@@ -329,7 +328,7 @@ export default function HomePage() {
                   href="/work"
                   className="min-h-[44px] inline-flex items-center gap-1 text-sm font-medium text-slate-700 hover:text-blue-700 transition-colors"
                 >
-                  <span>See industry solutions</span>
+                  <span>See real estate solutions</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -338,49 +337,49 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. QUIET ENQUIRY + LOCAL SEO LINKS */}
+      {/* 4. QUIET ENQUIRY + REALTOR SEO BLOG DIRECTORY STRIP */}
       <section id="enquiry" className="py-14 lg:py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-4">
               <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 text-balance">
-                Ready to launch your ₹9,999 website?
+                Ready to launch your ₹9,999 real estate website?
               </h2>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Share a few details about your business and we will respond with a simple launch timeline for our all-in-one ₹9,999 website plan.
+                Share a few details about your brokerage or real estate niche and we will reply with a simple 5–7 day launch timeline for our all-in-one ₹9,999 website plan.
               </p>
               <p className="flex items-start gap-2.5 pt-2 text-sm text-slate-600">
-                <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-1" />
-                <span>Serving {SITE_CONFIG.address.full} &amp; Central Bengaluru</span>
+                <Building2 className="w-4 h-4 text-slate-400 shrink-0 mt-1" />
+                <span>Dedicated to independent realtors, brokerages &amp; property developers</span>
               </p>
             </div>
 
             <div className="lg:col-span-7">
               <EnquiryForm
                 sourceSlug="/"
-                defaultArea="Shivajinagar, Bengaluru"
-                heading="Request Your ₹9,999 Website"
+                defaultArea="Residential & Commercial Real Estate"
+                heading="Request Your ₹9,999 Realtor Website"
                 compact
               />
             </div>
           </div>
 
-          {/* Quiet Internal Link Strip for Local SEO */}
+          {/* Quiet Internal Link Strip for Realtor SEO Blog Library */}
           <div className="pt-8 border-t border-slate-200 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs font-semibold text-slate-900">
-                Serving Shivajinagar &amp; Central Bengaluru
+                Real Estate Web Design &amp; Realtor SEO Resource Library
               </p>
               <Link
                 href="/locations"
                 className="text-xs font-medium text-blue-700 hover:text-blue-800 inline-flex items-center gap-1"
               >
-                <span>Browse all 140 Bengaluru SEO guides</span>
+                <span>Browse all 3,000 Realtor SEO guides</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-600">
-              {QUICK_LOCAL_LINKS.map((item) => (
+              {QUICK_REALTOR_GUIDES.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}

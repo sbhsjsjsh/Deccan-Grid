@@ -2,25 +2,24 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireAdminAuth } from '@/lib/admin-auth';
 import {
   createCustomSeoPage,
-  getAllPages,
+  getAllPageSummaries,
   getEnquiries,
+  getPageBySlug,
   getSeoSummaryStats,
+  queryAdminPages,
   updatePageSeoFields,
 } from '@/lib/seo-store';
 import { resolveSiteUrl } from '@/lib/server-url';
-import type { IndexingStatus, PageStatus, SeoCluster } from '@/lib/seo-types';
+import {
+  REAL_ESTATE_CLUSTERS,
+  type IndexingStatus,
+  type PageStatus,
+  type SeoCluster,
+} from '@/lib/seo-types';
 
 export const dynamic = 'force-dynamic';
 
-const VALID_CLUSTERS: SeoCluster[] = [
-  'Core Shivajinagar',
-  'Micro-Locations',
-  'Web Services',
-  'Local SEO & Growth',
-  'Bengaluru Industries',
-  'Pricing & Hiring',
-  'Core Website',
-];
+const VALID_CLUSTERS: SeoCluster[] = [...REAL_ESTATE_CLUSTERS, 'Core Website'];
 
 export async function GET(req: NextRequest) {
   if (!requireAdminAuth(req)) {
@@ -28,12 +27,74 @@ export async function GET(req: NextRequest) {
   }
 
   const siteUrl = await resolveSiteUrl();
+  const { searchParams } = new URL(req.url);
+
+  // On-demand full content view for a single page
+  const singleSlug = searchParams.get('slug');
+  if (singleSlug) {
+    const page = getPageBySlug(singleSlug);
+    if (!page) {
+      return NextResponse.json({ ok: false, error: 'Page not found.' }, { status: 404 });
+    }
+    return NextResponse.json(
+      { ok: true, page },
+      { headers: { 'Cache-Control': 'no-store' } }
+    );
+  }
+
+  // Plain-text numbered export of every website route
+  if (searchParams.get('export') === 'urls') {
+    const allLive = getAllPageSummaries().filter((p) => p.status === 'live');
+    const lines: string[] = [
+      `DeccanGrid Studio — Complete Website Route Directory (${siteUrl})`,
+      `Live Pages: ${allLive.length} | System Routes: 3 (/robots.txt, /sitemap.xml, /admin)`,
+      '',
+    ];
+    allLive.forEach((p, idx) => {
+      const fullUrl = p.slug === '/' ? `${siteUrl}/` : `${siteUrl}${p.slug}`;
+      lines.push(`${idx + 1}. ${p.slug} — ${fullUrl}`);
+    });
+    const base = allLive.length;
+    lines.push(`${base + 1}. /robots.txt — ${siteUrl}/robots.txt`);
+    lines.push(`${base + 2}. /sitemap.xml — ${siteUrl}/sitemap.xml`);
+    lines.push(`${base + 3}. /admin — ${siteUrl}/admin (private, noindex)`);
+
+    return new NextResponse(lines.join('\n'), {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Content-Disposition': 'attachment; filename="deccangrid-studio-all-urls.txt"',
+        'Cache-Control': 'no-store',
+      },
+    });
+  }
+
+  const q = searchParams.get('q') || '';
+  const cluster = searchParams.get('cluster') || 'All';
+  const statusFilter = searchParams.get('statusFilter') || 'all';
+  const pageParam = Number(searchParams.get('page') || '1');
+  const pageSizeParam = Number(searchParams.get('pageSize') || '50');
+
+  const result = queryAdminPages({
+    q,
+    cluster,
+    statusFilter,
+    page: Number.isFinite(pageParam) ? pageParam : 1,
+    pageSize: Number.isFinite(pageSizeParam) ? pageSizeParam : 50,
+  });
+
   return NextResponse.json(
     {
       ok: true,
       siteUrl,
       stats: getSeoSummaryStats(),
-      pages: getAllPages(),
+      pages: result.items,
+      pagination: {
+        totalFiltered: result.totalFiltered,
+        page: result.page,
+        pageSize: result.pageSize,
+        totalPagesCount: result.totalPagesCount,
+      },
       enquiries: getEnquiries(),
     },
     { headers: { 'Cache-Control': 'no-store' } }
@@ -68,7 +129,7 @@ export async function PATCH(req: NextRequest) {
       updates.indexing = body.indexing;
     }
     if (typeof body.metaTitle === 'string' && body.metaTitle.trim().length > 0) {
-      updates.metaTitle = body.metaTitle.trim().slice(0, 120);
+      updates.metaTitle = body.metaTitle.trim().slice(0, 140);
     }
     if (
       typeof body.metaDescription === 'string' &&
@@ -123,12 +184,12 @@ export async function POST(req: NextRequest) {
     const areaFocus =
       typeof body.areaFocus === 'string' && body.areaFocus.trim()
         ? body.areaFocus.trim()
-        : 'Shivajinagar, Bengaluru';
+        : 'Realtors & Property Advisors';
     const cluster: SeoCluster =
       typeof body.cluster === 'string' &&
       VALID_CLUSTERS.includes(body.cluster as SeoCluster)
         ? (body.cluster as SeoCluster)
-        : 'Core Shivajinagar';
+        : 'Realtor Web Design';
     const status: PageStatus = body.status === 'draft' ? 'draft' : 'live';
     const indexing: IndexingStatus =
       body.indexing === 'noindex' ? 'noindex' : 'indexable';

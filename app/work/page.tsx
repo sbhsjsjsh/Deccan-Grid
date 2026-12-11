@@ -2,57 +2,48 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { SITE_CONFIG } from '@/lib/site-config';
 import { resolveSiteUrl } from '@/lib/server-url';
-import caseBoutiqueImg from '@/src/assets/images/case_commercial_street_1796848961617.jpg';
-import caseCafeImg from '@/src/assets/images/case_restaurant_dining_1796848962459.jpg';
+import heroRealtorImg from '@/src/assets/images/realtor_hero_architecture_1797023209486.jpg';
+import listingDeskImg from '@/src/assets/images/realtor_property_listing_desk_1797023209467.jpg';
+import credibilityImg from '@/src/assets/images/benefit_brand_credibility_desk_1796879775922.jpg';
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = await resolveSiteUrl();
   return {
-    title: 'Website Design Portfolio Bengaluru | DeccanGrid',
+    title: 'Real Estate Website Solutions & Layouts | DeccanGrid Studio',
     description:
-      'Explore website design and local SEO solutions built for Commercial Street boutiques, Bengaluru clinics, restaurants, and local businesses | DeccanGrid',
+      'Explore clean website solutions crafted for residential realtors, luxury estate specialists, commercial brokers, and property developers | DeccanGrid Studio',
     alternates: { canonical: `${siteUrl}/work` },
   };
 }
 
 const SOLUTIONS = [
   {
-    image: caseBoutiqueImg,
-    alt: 'Commercial Street retail boutique showcase',
-    area: 'Commercial Street · Retail & E-Commerce',
-    name: 'Boutique & Showroom Storefronts',
+    image: heroRealtorImg,
+    alt: 'Minimalist luxury real estate property showcase website inside a modern home',
+    area: 'Luxury & Residential Realtors',
+    name: 'Agent & Estate Showcase Websites',
     summary:
-      'Clean mobile lookbooks, category filters, UPI/Razorpay checkout, and local SEO pages tailored for apparel, silk saree, and jewellery stores.',
-    href: '/silk-saree-ecommerce-website-bengaluru',
+      'Editorial property galleries, crisp floor plan sections, and direct viewing enquiry flows built for independent realtors and luxury specialists.',
+    href: '/website-design-for-luxury-real-estate-agents',
   },
   {
-    image: caseCafeImg,
-    alt: 'Central Bengaluru coffee roastery and bistro dining room',
-    area: 'Shivajinagar & Frazer Town · Hospitality',
-    name: 'Restaurant, Cafe & Bakery Websites',
+    image: listingDeskImg,
+    alt: 'Real estate advisor desk with architectural floor plans and digital listing tablet',
+    area: 'Listing Agents & Brokerages',
+    name: 'Seller Mandate & Valuation Hubs',
     summary:
-      'Fast HTML mobile menus (no pinch-zoom PDFs), direct table booking forms, and catering enquiry workflows designed for local diners.',
-    href: '/restaurant-website-design-shivajinagar',
-  },
-];
-
-const MORE_VERTICALS = [
-  {
-    title: 'Clinics & Dental Practices',
-    summary: 'Doctor profiles, treatment pages, consultation hours, and direct appointment request forms.',
-    href: '/clinic-website-design-shivajinagar',
+      'Clear selling process pages, home valuation enquiry forms, and clean brokerage branding that win exclusive mandates from property owners.',
+    href: '/seller-lead-generation-for-listing-agents',
   },
   {
-    title: 'Corporate, CA & Law Firms',
-    summary: 'Clean editorial company profiles, practice area pages, and structured enquiry capture.',
-    href: '/corporate-website-design-shivajinagar',
-  },
-  {
-    title: 'Wholesale & B2B Catalogs',
-    summary: 'Searchable digital product catalogs with SKU codes and quick bulk quotation forms.',
-    href: '/catalog-website-development-shivajinagar',
+    image: credibilityImg,
+    alt: 'Commercial real estate and developer portal displayed cleanly on desktop and smartphone',
+    area: 'Commercial Brokers & Developers',
+    name: 'Project Launches & Commercial Portals',
+    summary:
+      'Structured project showcases, investment overview sections, and direct site-visit registration pages built for fast mobile conversion.',
+    href: '/property-showcase-website-for-real-estate-developers',
   },
 ];
 
@@ -62,20 +53,23 @@ export default function WorkPage() {
       <section className="border-b border-slate-200 py-12 lg:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
           <p className="text-xs font-medium text-slate-500">
-            Industry Solutions · Shivajinagar &amp; Bengaluru
+            Real Estate Solutions · Residential, Luxury &amp; Commercial
           </p>
           <h1 className="font-display font-bold tracking-tight text-slate-950 text-balance text-[clamp(1.9rem,3.4vw,2.9rem)] leading-[1.12] max-w-2xl">
-            Websites tailored to how local Bengaluru businesses sell
+            Clean websites tailored for every real estate specialty
           </h1>
+          <p className="text-base text-slate-600 max-w-xl leading-relaxed">
+            Built for smartphone speed, architectural restraint, and exclusive buyer and seller enquiries—all under our flat ₹9,999 website plan.
+          </p>
         </div>
       </section>
 
-      <section className="py-12 lg:py-16 border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <section className="py-12 lg:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {SOLUTIONS.map((item) => (
-            <article
+            <div
               key={item.name}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center pb-10 border-b border-slate-200 last:border-b-0 last:pb-0"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-12 border-b border-slate-200 last:border-b-0 last:pb-0"
             >
               <div className="lg:col-span-5 relative aspect-[4/3] w-full rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
                 <Image
@@ -92,43 +86,20 @@ export default function WorkPage() {
                 <h2 className="font-display text-2xl font-bold text-slate-950">
                   {item.name}
                 </h2>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                   {item.summary}
                 </p>
-                <div className="pt-2 flex flex-wrap items-center gap-5 text-sm">
+                <div className="pt-2">
                   <Link
                     href={item.href}
-                    className="font-medium text-slate-900 hover:text-blue-700 inline-flex items-center gap-1"
+                    className="inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:text-blue-800"
                   >
-                    <span>Explore details</span>
+                    <span>Read the full guide</span>
                     <ArrowUpRight className="w-4 h-4" />
-                  </Link>
-                  <Link
-                    href="/contact"
-                    className="font-medium text-blue-700 hover:text-blue-800 underline underline-offset-4"
-                  >
-                    Request a quote
                   </Link>
                 </div>
               </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="py-12 lg:py-16 bg-slate-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-          {MORE_VERTICALS.map((v) => (
-            <Link
-              key={v.title}
-              href={v.href}
-              className="group bg-white border border-slate-200 rounded-lg p-6 space-y-2 hover:border-blue-700 transition-colors"
-            >
-              <h3 className="font-display text-lg font-semibold text-slate-950 group-hover:text-blue-700 transition-colors">
-                {v.title}
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">{v.summary}</p>
-            </Link>
+            </div>
           ))}
         </div>
       </section>

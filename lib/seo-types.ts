@@ -1,11 +1,20 @@
 export type SeoCluster =
-  | 'Core Shivajinagar'
-  | 'Micro-Locations'
-  | 'Web Services'
-  | 'Local SEO & Growth'
-  | 'Bengaluru Industries'
-  | 'Pricing & Hiring'
+  | 'Realtor Web Design'
+  | 'Realtor SEO & Traffic'
+  | 'Real Estate Leads'
+  | 'Property Site Features'
+  | 'Realtor Growth Blog'
+  | 'Cost, Audit & Hiring'
   | 'Core Website';
+
+export const REAL_ESTATE_CLUSTERS: Exclude<SeoCluster, 'Core Website'>[] = [
+  'Realtor Web Design',
+  'Realtor SEO & Traffic',
+  'Real Estate Leads',
+  'Property Site Features',
+  'Realtor Growth Blog',
+  'Cost, Audit & Hiring',
+];
 
 export type PageStatus = 'live' | 'draft';
 export type IndexingStatus = 'indexable' | 'noindex';
@@ -30,10 +39,14 @@ export interface InternalLinkItem {
   context: string;
 }
 
-export interface SeoPageRecord {
+/**
+ * Lightweight metadata summary used for 3,000+ page directories, dynamic /sitemap.xml,
+ * and paginated /admin dashboard tables without loading full blog bodies into memory.
+ */
+export interface SeoPageSummary {
   id: string;
   pageName: string;
-  /** Route path starting with '/', e.g. '/' or '/website-developer-in-shivajinagar' */
+  /** Route path starting with '/', e.g. '/' or '/website-design-for-realtors' */
   slug: string;
   /** Raw slug segment without leading '/', empty string for home */
   slugKey: string;
@@ -46,18 +59,27 @@ export interface SeoPageRecord {
   metaDescription: string;
   h1: string;
   heroSummary: string;
+  /** Real estate audience / niche segment focus (location-free) */
   areaFocus: string;
   priceRange: string;
   timeline: string;
+  status: PageStatus;
+  indexing: IndexingStatus;
+  lastModified: string;
+  /** Optional internal seed metadata for deterministic blog content materialization */
+  seedIndex?: number;
+  topicAngle?: string;
+  segmentLabel?: string;
+  intentType?: string;
+}
+
+export interface SeoPageRecord extends SeoPageSummary {
   deliverables: string[];
   sections: SeoSectionBlock[];
   faqs: SeoFaq[];
   internalLinks: InternalLinkItem[];
   ctaHeadline: string;
   ctaSubtext: string;
-  status: PageStatus;
-  indexing: IndexingStatus;
-  lastModified: string;
 }
 
 export interface EnquiryRecord {

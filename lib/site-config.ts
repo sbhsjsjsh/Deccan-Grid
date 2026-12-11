@@ -1,38 +1,18 @@
 export const SITE_CONFIG = {
   businessName: 'DeccanGrid Studio',
-  legalName: 'DeccanGrid Studio Web & Local SEO',
-  tagline: 'Website Design, Development & Local SEO in Shivajinagar, Bengaluru',
+  metaSuffix: '| DeccanGrid Studio',
+  legalName: 'DeccanGrid Studio — Real Estate Web Design & Realtor SEO',
+  tagline: 'Real Estate Website Design, Property Portals & Realtor SEO',
   defaultDomain: 'https://deccan-grid.vercel.app',
-  address: {
-    locality: 'Shivajinagar',
-    city: 'Bengaluru',
-    region: 'Karnataka',
-    postalCode: '560001',
-    country: 'IN',
-    full: 'Shivajinagar, Bengaluru, Karnataka 560001',
-  },
-  geo: {
-    latitude: 12.9857,
-    longitude: 77.6057,
-  },
-  hours: 'Monday – Saturday, 9:30 AM – 7:00 PM IST',
-  serviceAreas: [
-    'Shivajinagar',
-    'Commercial Street',
-    'Russell Market',
-    'Infantry Road',
-    'Cunningham Road',
-    'Tasker Town',
-    'Lady Curzon Road',
-    'Frazer Town',
-    'Benson Town',
-    'Richards Town',
-    'MG Road',
-    'Brigade Road',
-    'Ulsoor',
-    'Vasanth Nagar',
-    'Cox Town',
-    'Cantonment',
+  hours: 'Monday – Saturday, 9:30 AM – 7:00 PM',
+  focusLabel: 'Real Estate Agents, Brokers & Property Developers',
+  specialties: [
+    'Independent Realtors',
+    'Residential Brokerages',
+    'Luxury Property Advisors',
+    'Commercial Real Estate Firms',
+    'Property Developers & Builders',
+    'Listing & Buyer Agents',
   ],
 } as const;
 
@@ -51,6 +31,18 @@ export function getStaticBaseUrl(): string {
     return normalizeBaseUrl(process.env.SITE_URL);
   }
   return SITE_CONFIG.defaultDomain;
+}
+
+/**
+ * Ensures any meta title or description ends cleanly with "| DeccanGrid Studio".
+ */
+export function ensureBrandMeta(text: string): string {
+  const clean = text.trim();
+  if (!clean) return SITE_CONFIG.businessName;
+  if (clean.toLowerCase().endsWith('| deccangrid studio')) {
+    return clean;
+  }
+  return `${clean} | DeccanGrid Studio`;
 }
 
 /**

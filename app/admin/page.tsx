@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import AdminDashboardClient from '@/components/AdminDashboardClient';
-import { SITE_CONFIG } from '@/lib/site-config';
+import { ensureBrandMeta } from '@/lib/site-config';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: `SEO Admin Dashboard | ${SITE_CONFIG.businessName}`,
-  description: 'Private SEO management dashboard.',
+  title: ensureBrandMeta('SEO Admin Dashboard'),
+  description: ensureBrandMeta('Private real estate SEO management dashboard.'),
   robots: {
     index: false,
     follow: false,

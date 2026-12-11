@@ -4,12 +4,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SITE_CONFIG } from '@/lib/site-config';
 
-const LOCAL_LINKS = [
-  { href: '/website-developer-in-shivajinagar', label: 'Website Developer in Shivajinagar' },
-  { href: '/website-design-company-shivajinagar', label: 'Website Design Company Shivajinagar' },
-  { href: '/web-development-services-shivajinagar', label: 'Web Development Services Shivajinagar' },
-  { href: '/website-developer-near-commercial-street', label: 'Website Developer Near Commercial Street' },
-  { href: '/seo-services-in-shivajinagar', label: 'SEO Services in Shivajinagar' },
+const REALTOR_LINKS = [
+  { href: '/website-design-for-realtors', label: 'Website Design for Realtors' },
+  { href: '/seo-strategy-for-real-estate-agents', label: 'SEO Strategy for Real Estate Agents' },
+  { href: '/buyer-lead-generation-for-realtors', label: 'Buyer Lead Generation for Realtors' },
+  { href: '/seller-lead-generation-for-listing-agents', label: 'Seller Lead Generation for Listing Agents' },
+  { href: '/affordable-9999-website-plan-for-realtors', label: '₹9,999 Website Plan for Realtors' },
 ];
 
 export default function SiteFooter() {
@@ -30,19 +30,19 @@ export default function SiteFooter() {
               {SITE_CONFIG.businessName}
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Website design, development, and local SEO serving Shivajinagar and central Bengaluru.
+              Real estate website design, property showcase engineering, and organic SEO built for realtors, brokers, and developers.
             </p>
             <p className="text-xs text-slate-400 pt-1">
-              {SITE_CONFIG.address.full}
+              {SITE_CONFIG.focusLabel}
             </p>
           </div>
 
           <div>
             <h3 className="text-xs font-semibold text-white mb-3">
-              Popular Local Services
+              Popular Realtor Guides
             </h3>
             <ul className="space-y-2 text-sm">
-              {LOCAL_LINKS.map((item) => (
+              {REALTOR_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-slate-400 hover:text-white transition-colors">
                     {item.label}
@@ -59,17 +59,17 @@ export default function SiteFooter() {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/services" className="text-slate-400 hover:text-white transition-colors">
-                  Services &amp; Pricing
+                  ₹9,999 Realtor Plan
                 </Link>
               </li>
               <li>
                 <Link href="/work" className="text-slate-400 hover:text-white transition-colors">
-                  Solutions
+                  Real Estate Solutions
                 </Link>
               </li>
               <li>
                 <Link href="/locations" className="text-slate-400 hover:text-white transition-colors">
-                  All 140 Bengaluru SEO Pages
+                  All 3,000 Realtor SEO Guides
                 </Link>
               </li>
               <li>
@@ -87,7 +87,7 @@ export default function SiteFooter() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} {SITE_CONFIG.businessName}, Shivajinagar, Bengaluru.</p>
+          <p>© {new Date().getFullYear()} {SITE_CONFIG.businessName} · Real Estate Web Design &amp; SEO.</p>
           <div className="flex items-center gap-3">
             <a href="/sitemap.xml" className="hover:text-slate-300 transition-colors">
               Sitemap

@@ -1,8 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
+  ChevronLeft,
+  ChevronRight,
+  Download,
   ExternalLink,
   Eye,
   Lock,
@@ -12,12 +15,14 @@ import {
   Search,
   X,
 } from 'lucide-react';
-import type {
-  EnquiryRecord,
-  IndexingStatus,
-  PageStatus,
-  SeoCluster,
-  SeoPageRecord,
+import {
+  REAL_ESTATE_CLUSTERS,
+  type EnquiryRecord,
+  type IndexingStatus,
+  type PageStatus,
+  type SeoCluster,
+  type SeoPageRecord,
+  type SeoPageSummary,
 } from '@/lib/seo-types';
 
 interface SummaryStats {
@@ -30,16 +35,20 @@ interface SummaryStats {
   totalEnquiries: number;
 }
 
+interface PaginationInfo {
+  totalFiltered: number;
+  page: number;
+  pageSize: number;
+  totalPagesCount: number;
+}
+
 const CLUSTER_OPTIONS: ('All' | SeoCluster)[] = [
   'All',
   'Core Website',
-  'Core Shivajinagar',
-  'Micro-Locations',
-  'Web Services',
-  'Local SEO & Growth',
-  'Bengaluru Industries',
-  'Pricing & Hiring',
+  ...REAL_ESTATE_CLUSTERS,
 ];
+
+const ADMIN_PAGE_SIZE = 50;
 
 export default function AdminDashboardClient() {
   // Token kept strictly in React memory (never localStorage or sessionStorage)
@@ -57,7 +66,13 @@ export default function AdminDashboardClient() {
   // Dashboard data state
   const [siteUrl, setSiteUrl] = useState('');
   const [stats, setStats] = useState<SummaryStats | null>(null);
-  const [pages, setPages] = useState<SeoPageRecord[]>([]);
+  const [pages, setPages] = useState<SeoPageSummary[]>([]);
+  const [pagination, setPagination] = useState<PaginationInfo>({
+    totalFiltered: 0,
+    page: 1,
+    pageSize: ADMIN_PAGE_SIZE,
+    totalPagesCount: 1,
+  });
   const [enquiries, setEnquiries] = useState<EnquiryRecord[]>([]);
   const [dataLoading, setDataLoading] = useState(false);
   const [dataError, setDataError] = useState<string | null>(null);
@@ -65,16 +80,20 @@ export default function AdminDashboardClient() {
 
   // View & filter state
   const [activeTab, setActiveTab] = useState<'pages' | 'enquiries'>('pages');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchInput, setSearchInput] = useState('');
+  const [appliedSearch, setAppliedSearch] = useState('');
   const [clusterFilter, setClusterFilter] = useState<'All' | SeoCluster>('All');
   const [statusFilter, setStatusFilter] = useState<
     'all' | 'live' | 'draft' | 'indexable' | 'noindex'
   >('all');
+  const [currentPage, setCurrentPage] = useState(1);
 
   // Content view drawer & publish modal
   const [selectedPage, setSelectedPage] = useState<SeoPageRecord | null>(null);
+  const [loadingDrawer, setLoadingDrawer] = useState(false);
   const [showPublishModal, setShowPublishModal] = useState(false);
   const [mutatingSlug, setMutatingSlug] = useState<string | null>(null);
+  const [exportingUrls, setExportingUrls] = useState(false);
 
   // New page form state
   const [newPageName, setNewPageName] = useState('');
@@ -82,8 +101,8 @@ export default function AdminDashboardClient() {
   const [newPrimaryKeyword, setNewPrimaryKeyword] = useState('');
   const [newRelatedKeywords, setNewRelatedKeywords] = useState('');
   const [newMetaDescription, setNewMetaDescription] = useState('');
-  const [newAreaFocus, setNewAreaFocus] = useState('Shivajinagar, Bengaluru');
-  const [newCluster, setNewCluster] = useState<SeoCluster>('Core Shivajinagar');
+  const [newAreaFocus, setNewAreaFocus] = useState('Realtors & Property Advisors');
+  const [newCluster, setNewCluster] = useState<SeoCluster>('Realtor Web Design');
   const [newStatus, setNewStatus] = useState<PageStatus>('live');
   const [newIndexing, setNewIndexing] = useState<IndexingStatus>('indexable');
   const [publishError, setPublishError] = useState<string | null>(null);
@@ -121,41 +140,67 @@ export default function AdminDashboardClient() {
     };
   }, []);
 
-  const loadDashboard = useCallback(async (authToken: string) => {
-    setDataLoading(true);
-    setDataError(null);
-    try {
-      const res = await fetch('/api/admin/pages', {
-        headers: { Authorization: `Bearer ${authToken}` },
-        cache: 'no-store',
-      });
-      if (res.status === 401) {
-        setToken(null);
-        setAuthError('Session expired. Please sign in again.');
-        return;
+  const loadDashboard = useCallback(
+    async (
+      authToken: string,
+      opts?: {
+        q?: string;
+        cluster?: 'All' | SeoCluster;
+        statusFilter?: 'all' | 'live' | 'draft' | 'indexable' | 'noindex';
+        page?: number;
       }
-      const data = (await res.json()) as {
-        ok?: boolean;
-        siteUrl?: string;
-        stats?: SummaryStats;
-        pages?: SeoPageRecord[];
-        enquiries?: EnquiryRecord[];
-        error?: string;
-      };
-      if (!res.ok || !data.ok) {
-        setDataError(data.error || 'Failed to load SEO pages.');
-      } else {
-        setSiteUrl(data.siteUrl || '');
-        setStats(data.stats || null);
-        setPages(data.pages || []);
-        setEnquiries(data.enquiries || []);
+    ) => {
+      setDataLoading(true);
+      setDataError(null);
+      try {
+        const qs = new URLSearchParams();
+        const qVal = opts?.q !== undefined ? opts.q : appliedSearch;
+        const cVal = opts?.cluster !== undefined ? opts.cluster : clusterFilter;
+        const sVal =
+          opts?.statusFilter !== undefined ? opts.statusFilter : statusFilter;
+        const pVal = opts?.page !== undefined ? opts.page : currentPage;
+
+        if (qVal.trim()) qs.set('q', qVal.trim());
+        if (cVal !== 'All') qs.set('cluster', cVal);
+        if (sVal !== 'all') qs.set('statusFilter', sVal);
+        qs.set('page', String(pVal));
+        qs.set('pageSize', String(ADMIN_PAGE_SIZE));
+
+        const res = await fetch(`/api/admin/pages?${qs.toString()}`, {
+          headers: { Authorization: `Bearer ${authToken}` },
+          cache: 'no-store',
+        });
+        if (res.status === 401) {
+          setToken(null);
+          setAuthError('Session expired. Please sign in again.');
+          return;
+        }
+        const data = (await res.json()) as {
+          ok?: boolean;
+          siteUrl?: string;
+          stats?: SummaryStats;
+          pages?: SeoPageSummary[];
+          pagination?: PaginationInfo;
+          enquiries?: EnquiryRecord[];
+          error?: string;
+        };
+        if (!res.ok || !data.ok) {
+          setDataError(data.error || 'Failed to load SEO pages.');
+        } else {
+          setSiteUrl(data.siteUrl || '');
+          setStats(data.stats || null);
+          setPages(data.pages || []);
+          if (data.pagination) setPagination(data.pagination);
+          setEnquiries(data.enquiries || []);
+        }
+      } catch {
+        setDataError('Network error while loading dashboard data.');
+      } finally {
+        setDataLoading(false);
       }
-    } catch {
-      setDataError('Network error while loading dashboard data.');
-    } finally {
-      setDataLoading(false);
-    }
-  }, []);
+    },
+    [appliedSearch, clusterFilter, statusFilter, currentPage]
+  );
 
   async function handleAuthSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -197,7 +242,7 @@ export default function AdminDashboardClient() {
         setNeedsSetup(false);
         setPasswordInput('');
         setConfirmInput('');
-        await loadDashboard(data.token);
+        await loadDashboard(data.token, { page: 1 });
       }
     } catch {
       setAuthError('Could not connect to server authentication.');
@@ -206,8 +251,66 @@ export default function AdminDashboardClient() {
     }
   }
 
+  async function handleInspectPage(slug: string) {
+    if (!token) return;
+    setLoadingDrawer(true);
+    try {
+      const res = await fetch(
+        `/api/admin/pages?slug=${encodeURIComponent(slug)}`,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+          cache: 'no-store',
+        }
+      );
+      const data = (await res.json()) as {
+        ok?: boolean;
+        page?: SeoPageRecord;
+        error?: string;
+      };
+      if (res.ok && data.ok && data.page) {
+        setSelectedPage(data.page);
+      } else {
+        showToast(data.error || 'Could not load full page content.');
+      }
+    } catch {
+      showToast('Network error loading page content.');
+    } finally {
+      setLoadingDrawer(false);
+    }
+  }
+
+  async function handleExportUrls() {
+    if (!token) return;
+    setExportingUrls(true);
+    try {
+      const res = await fetch('/api/admin/pages?export=urls', {
+        headers: { Authorization: `Bearer ${token}` },
+        cache: 'no-store',
+      });
+      if (!res.ok) {
+        showToast('Could not export URL list.');
+        return;
+      }
+      const text = await res.text();
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'deccangrid-studio-all-urls.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded complete numbered list of all live website URLs.');
+    } catch {
+      showToast('Network error exporting URL list.');
+    } finally {
+      setExportingUrls(false);
+    }
+  }
+
   async function handleQuickToggle(
-    page: SeoPageRecord,
+    page: SeoPageSummary,
     field: 'status' | 'indexing'
   ) {
     if (!token) return;
@@ -235,7 +338,7 @@ export default function AdminDashboardClient() {
       });
       const data = (await res.json()) as {
         ok?: boolean;
-        page?: SeoPageRecord;
+        page?: SeoPageSummary;
         stats?: SummaryStats;
         error?: string;
       };
@@ -244,7 +347,11 @@ export default function AdminDashboardClient() {
           prev.map((p) => (p.slug === page.slug ? data.page! : p))
         );
         if (data.stats) setStats(data.stats);
-        if (selectedPage?.slug === page.slug) setSelectedPage(data.page);
+        if (selectedPage?.slug === page.slug) {
+          setSelectedPage((prev) =>
+            prev ? { ...prev, ...data.page! } : prev
+          );
+        }
         showToast(
           `Updated ${page.slug} to ${nextValue}. Dynamic /sitemap.xml synced.`
         );
@@ -292,7 +399,6 @@ export default function AdminDashboardClient() {
       if (!res.ok || !data.ok || !data.page) {
         setPublishError(data.error || 'Could not publish page.');
       } else {
-        setPages((prev) => [...prev, data.page!]);
         if (data.stats) setStats(data.stats);
         setShowPublishModal(false);
         setNewPageName('');
@@ -303,6 +409,8 @@ export default function AdminDashboardClient() {
         showToast(
           `Published ${data.page.slug} and synchronized /sitemap.xml automatically.`
         );
+        await loadDashboard(token, { page: 1 });
+        setCurrentPage(1);
       }
     } catch {
       setPublishError('Network error publishing page.');
@@ -311,24 +419,16 @@ export default function AdminDashboardClient() {
     }
   }
 
-  const filteredPages = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return pages.filter((p) => {
-      if (clusterFilter !== 'All' && p.cluster !== clusterFilter) return false;
-      if (statusFilter === 'live' && p.status !== 'live') return false;
-      if (statusFilter === 'draft' && p.status !== 'draft') return false;
-      if (statusFilter === 'indexable' && p.indexing !== 'indexable') return false;
-      if (statusFilter === 'noindex' && p.indexing !== 'noindex') return false;
-      if (!q) return true;
-      return (
-        p.pageName.toLowerCase().includes(q) ||
-        p.slug.toLowerCase().includes(q) ||
-        p.primaryKeyword.toLowerCase().includes(q) ||
-        p.metaTitle.toLowerCase().includes(q) ||
-        p.relatedKeywords.some((k) => k.toLowerCase().includes(q))
-      );
-    });
-  }, [pages, searchQuery, clusterFilter, statusFilter]);
+  function handleSearchSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setCurrentPage(1);
+    setAppliedSearch(searchInput);
+    if (token) {
+      loadDashboard(token, { q: searchInput, page: 1 });
+    }
+  }
+
+  const rowOffset = (pagination.page - 1) * pagination.pageSize;
 
   // =================== UNAUTHENTICATED VIEW ===================
   if (!token) {
@@ -349,8 +449,8 @@ export default function AdminDashboardClient() {
               {needsSetup
                 ? 'Set your private server-side password to lock the DeccanGrid Studio SEO dashboard. You can also configure ADMIN_PASSWORD in environment secrets.'
                 : configuredViaEnv
-                  ? 'Enter your server-configured admin password to manage pages, metadata, and sitemap synchronization.'
-                  : 'Enter your initialized admin password to access the synchronized SEO page registry.'}
+                  ? 'Enter your server-configured admin password to manage real estate SEO pages, metadata, and sitemap synchronization.'
+                  : 'Enter your initialized admin password to access the synchronized real estate SEO registry.'}
             </p>
           </div>
 
@@ -448,11 +548,11 @@ export default function AdminDashboardClient() {
           </Link>
           <span className="text-slate-300">/</span>
           <span className="font-medium text-slate-600 truncate">
-            SEO Management Dashboard
+            Real Estate SEO Dashboard
           </span>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
           <a
             href="/sitemap.xml"
             target="_blank"
@@ -473,6 +573,15 @@ export default function AdminDashboardClient() {
           </a>
           <button
             type="button"
+            onClick={handleExportUrls}
+            disabled={exportingUrls}
+            className="hidden sm:inline-flex min-h-[38px] items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 hover:text-slate-950 border border-slate-200 bg-white rounded-md whitespace-nowrap shrink-0 disabled:opacity-60"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>{exportingUrls ? 'Exporting...' : 'All URLs (.txt)'}</span>
+          </button>
+          <button
+            type="button"
             onClick={() => setShowPublishModal(true)}
             className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md whitespace-nowrap shrink-0"
           >
@@ -488,7 +597,7 @@ export default function AdminDashboardClient() {
             className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 hover:text-slate-950 border border-slate-200 bg-white rounded-md whitespace-nowrap shrink-0"
           >
             <LogOut className="w-3.5 h-3.5" />
-            <span>Sign Out</span>
+            <span className="hidden sm:inline">Sign Out</span>
           </button>
         </div>
       </header>
@@ -525,37 +634,37 @@ export default function AdminDashboardClient() {
           <div className="bg-white border border-slate-200 rounded-lg p-4">
             <p className="text-xs text-slate-500">Total Pages</p>
             <p className="font-mono text-2xl font-semibold text-slate-950 tabular-nums mt-1">
-              {stats?.totalPages ?? '—'}
+              {stats ? stats.totalPages.toLocaleString('en-IN') : '—'}
             </p>
           </div>
           <div className="bg-white border border-slate-200 rounded-lg p-4">
             <p className="text-xs text-slate-500">Live Pages</p>
             <p className="font-mono text-2xl font-semibold text-emerald-700 tabular-nums mt-1">
-              {stats?.livePages ?? '—'}
+              {stats ? stats.livePages.toLocaleString('en-IN') : '—'}
             </p>
           </div>
           <div className="bg-white border border-slate-200 rounded-lg p-4">
             <p className="text-xs text-slate-500">Draft Pages</p>
             <p className="font-mono text-2xl font-semibold text-amber-700 tabular-nums mt-1">
-              {stats?.draftPages ?? '—'}
+              {stats ? stats.draftPages.toLocaleString('en-IN') : '—'}
             </p>
           </div>
           <div className="bg-white border border-slate-200 rounded-lg p-4">
             <p className="text-xs text-slate-500">Indexable Pages</p>
             <p className="font-mono text-2xl font-semibold text-blue-700 tabular-nums mt-1">
-              {stats?.indexablePages ?? '—'}
+              {stats ? stats.indexablePages.toLocaleString('en-IN') : '—'}
             </p>
           </div>
           <div className="bg-white border border-slate-200 rounded-lg p-4">
             <p className="text-xs text-slate-500">Noindex Pages</p>
             <p className="font-mono text-2xl font-semibold text-slate-700 tabular-nums mt-1">
-              {stats?.noindexPages ?? '—'}
+              {stats ? stats.noindexPages.toLocaleString('en-IN') : '—'}
             </p>
           </div>
           <div className="bg-white border border-slate-200 rounded-lg p-4">
             <p className="text-xs text-slate-500">In Sitemap.xml</p>
             <p className="font-mono text-2xl font-semibold text-slate-950 tabular-nums mt-1">
-              {stats?.sitemapEligiblePages ?? '—'}
+              {stats ? stats.sitemapEligiblePages.toLocaleString('en-IN') : '—'}
             </p>
           </div>
         </div>
@@ -572,7 +681,7 @@ export default function AdminDashboardClient() {
                   : 'text-slate-600 hover:text-slate-950'
               }`}
             >
-              Website SEO Pages ({pages.length})
+              Website SEO Pages ({stats ? stats.totalPages.toLocaleString('en-IN') : '—'})
             </button>
             <button
               type="button"
@@ -612,29 +721,59 @@ export default function AdminDashboardClient() {
           <div className="space-y-4">
             {/* Filters Bar */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-              <div className="relative flex-1 max-w-md">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search page name, slug, keyword, or meta title..."
-                  className="w-full min-h-[40px] pl-9 pr-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-700"
-                />
-              </div>
+              <form
+                onSubmit={handleSearchSubmit}
+                className="flex items-center gap-2 flex-1 max-w-lg"
+              >
+                <div className="relative flex-1">
+                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="search"
+                    value={searchInput}
+                    onChange={(e) => setSearchInput(e.target.value)}
+                    placeholder="Search page name, slug, keyword, or meta title..."
+                    className="w-full min-h-[40px] pl-9 pr-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="min-h-[40px] px-3.5 py-2 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 rounded-md whitespace-nowrap"
+                >
+                  Search
+                </button>
+                {appliedSearch && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchInput('');
+                      setAppliedSearch('');
+                      setCurrentPage(1);
+                      if (token) loadDashboard(token, { q: '', page: 1 });
+                    }}
+                    className="min-h-[40px] px-2.5 py-2 text-xs font-medium text-slate-600 hover:text-slate-950"
+                  >
+                    Clear
+                  </button>
+                )}
+              </form>
 
               <div className="flex flex-wrap items-center gap-2.5">
                 <select
                   aria-label="Filter by cluster"
                   value={clusterFilter}
-                  onChange={(e) =>
-                    setClusterFilter(e.target.value as 'All' | SeoCluster)
-                  }
+                  onChange={(e) => {
+                    const nextCluster = e.target.value as 'All' | SeoCluster;
+                    setClusterFilter(nextCluster);
+                    setCurrentPage(1);
+                    if (token) {
+                      loadDashboard(token, { cluster: nextCluster, page: 1 });
+                    }
+                  }}
                   className="min-h-[40px] px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-md text-slate-800"
                 >
                   {CLUSTER_OPTIONS.map((c) => (
                     <option key={c} value={c}>
-                      {c === 'All' ? 'All Clusters' : c}
+                      {c === 'All' ? 'All Pillars' : c}
                     </option>
                   ))}
                 </select>
@@ -642,16 +781,19 @@ export default function AdminDashboardClient() {
                 <select
                   aria-label="Filter by status"
                   value={statusFilter}
-                  onChange={(e) =>
-                    setStatusFilter(
-                      e.target.value as
-                        | 'all'
-                        | 'live'
-                        | 'draft'
-                        | 'indexable'
-                        | 'noindex'
-                    )
-                  }
+                  onChange={(e) => {
+                    const nextStatus = e.target.value as
+                      | 'all'
+                      | 'live'
+                      | 'draft'
+                      | 'indexable'
+                      | 'noindex';
+                    setStatusFilter(nextStatus);
+                    setCurrentPage(1);
+                    if (token) {
+                      loadDashboard(token, { statusFilter: nextStatus, page: 1 });
+                    }
+                  }}
                   className="min-h-[40px] px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-md text-slate-800"
                 >
                   <option value="all">All Statuses</option>
@@ -663,9 +805,21 @@ export default function AdminDashboardClient() {
               </div>
             </div>
 
-            <p className="text-xs text-slate-500 tabular-nums">
-              Showing {filteredPages.length} of {pages.length} synchronized pages
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 tabular-nums">
+              <p>
+                Showing{' '}
+                {pagination.totalFiltered === 0
+                  ? 0
+                  : `${(rowOffset + 1).toLocaleString('en-IN')}–${Math.min(
+                      rowOffset + pages.length,
+                      pagination.totalFiltered
+                    ).toLocaleString('en-IN')}`}{' '}
+                of {pagination.totalFiltered.toLocaleString('en-IN')} matching pages
+              </p>
+              <p className="font-mono">
+                Page {pagination.page} / {pagination.totalPagesCount}
+              </p>
+            </div>
 
             {/* Responsive Table */}
             <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
@@ -688,13 +842,13 @@ export default function AdminDashboardClient() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {filteredPages.map((page, idx) => (
+                    {pages.map((page, idx) => (
                       <tr
                         key={page.id}
                         className="hover:bg-slate-50/80 transition-colors align-top"
                       >
                         <td className="py-3 px-3.5 font-mono text-slate-400 tabular-nums">
-                          {idx + 1}
+                          {rowOffset + idx + 1}
                         </td>
                         <td className="py-3 px-3.5 min-w-[170px]">
                           <p className="font-medium text-slate-950">{page.pageName}</p>
@@ -765,8 +919,9 @@ export default function AdminDashboardClient() {
                         <td className="py-3 px-3.5 whitespace-nowrap text-right">
                           <button
                             type="button"
-                            onClick={() => setSelectedPage(page)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-800 bg-white border border-slate-200 rounded hover:border-blue-700 hover:text-blue-700"
+                            disabled={loadingDrawer}
+                            onClick={() => handleInspectPage(page.slug)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-800 bg-white border border-slate-200 rounded hover:border-blue-700 hover:text-blue-700 disabled:opacity-60"
                           >
                             <Eye className="w-3.5 h-3.5" />
                             <span>View</span>
@@ -778,6 +933,48 @@ export default function AdminDashboardClient() {
                 </table>
               </div>
             </div>
+
+            {/* Pagination Footer */}
+            {pagination.totalPagesCount > 1 && (
+              <div className="flex items-center justify-between gap-4 pt-2">
+                <button
+                  type="button"
+                  disabled={pagination.page <= 1 || dataLoading}
+                  onClick={() => {
+                    const next = Math.max(1, pagination.page - 1);
+                    setCurrentPage(next);
+                    if (token) loadDashboard(token, { page: next });
+                  }}
+                  className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-slate-800 bg-white border border-slate-300 rounded-md hover:border-slate-900 disabled:opacity-40"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                  <span>Previous 50</span>
+                </button>
+
+                <span className="text-xs font-mono text-slate-600 tabular-nums">
+                  Page {pagination.page} of {pagination.totalPagesCount}
+                </span>
+
+                <button
+                  type="button"
+                  disabled={
+                    pagination.page >= pagination.totalPagesCount || dataLoading
+                  }
+                  onClick={() => {
+                    const next = Math.min(
+                      pagination.totalPagesCount,
+                      pagination.page + 1
+                    );
+                    setCurrentPage(next);
+                    if (token) loadDashboard(token, { page: next });
+                  }}
+                  className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-slate-800 bg-white border border-slate-300 rounded-md hover:border-slate-900 disabled:opacity-40"
+                >
+                  <span>Next 50</span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
           </div>
         )}
 
@@ -790,7 +987,7 @@ export default function AdminDashboardClient() {
                   No enquiries submitted yet
                 </p>
                 <p className="text-sm text-slate-500">
-                  Leads submitted from the homepage, /contact, or any of the 140 SEO landing pages will appear here automatically.
+                  Leads submitted from the homepage, /contact, or any of the 3,000 real estate SEO blog pages will appear here automatically.
                 </p>
               </div>
             ) : (
@@ -798,9 +995,9 @@ export default function AdminDashboardClient() {
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold">
-                      <th className="py-3 px-4">Client Name</th>
+                      <th className="py-3 px-4">Realtor Name</th>
                       <th className="py-3 px-4">Phone / Email</th>
-                      <th className="py-3 px-4">Service &amp; Area</th>
+                      <th className="py-3 px-4">Focus &amp; Segment</th>
                       <th className="py-3 px-4">Source Page</th>
                       <th className="py-3 px-4">Message</th>
                       <th className="py-3 px-4">Submitted</th>
@@ -966,13 +1163,13 @@ export default function AdminDashboardClient() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Publish new SEO slug page"
+          aria-label="Publish new real estate SEO page"
           className="fixed inset-0 z-50 bg-slate-950/50 flex items-center justify-center p-4"
         >
           <div className="w-full max-w-lg bg-white border border-slate-200 rounded-lg p-6 space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-lg font-bold text-slate-950">
-                Publish New SEO Landing Page
+                Publish New Real Estate SEO Page
               </h2>
               <button
                 type="button"
@@ -1010,9 +1207,12 @@ export default function AdminDashboardClient() {
                         .replace(/^-+|-+$/g, '')
                     );
                   }}
-                  placeholder="e.g. Clinic Website Designer in Frazer Town"
+                  placeholder="e.g. Custom Listing Website for Villa Realtors"
                   className="w-full min-h-[40px] px-3 py-2 border border-slate-300 rounded-md"
                 />
+                <p className="text-[11px] text-slate-500 mt-1">
+                  Meta title &amp; description will automatically include | DeccanGrid Studio.
+                </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1037,7 +1237,7 @@ export default function AdminDashboardClient() {
                     required
                     value={newSlugKey}
                     onChange={(e) => setNewSlugKey(e.target.value)}
-                    placeholder="clinic-website-designer-frazer-town"
+                    placeholder="custom-listing-website-for-villa-realtors"
                     className="w-full min-h-[40px] px-3 py-2 font-mono text-xs border border-slate-300 rounded-md"
                   />
                 </div>
@@ -1051,7 +1251,7 @@ export default function AdminDashboardClient() {
                   type="text"
                   value={newRelatedKeywords}
                   onChange={(e) => setNewRelatedKeywords(e.target.value)}
-                  placeholder="doctor website frazer town, medical seo bengaluru"
+                  placeholder="villa realtor website, real estate seo, property lead capture"
                   className="w-full min-h-[40px] px-3 py-2 border border-slate-300 rounded-md"
                 />
               </div>
@@ -1070,23 +1270,34 @@ export default function AdminDashboardClient() {
                 />
               </div>
 
+              <div>
+                <label className="block text-xs font-medium text-slate-700 mb-1">
+                  Realtor Segment Focus
+                </label>
+                <input
+                  type="text"
+                  value={newAreaFocus}
+                  onChange={(e) => setNewAreaFocus(e.target.value)}
+                  placeholder="Realtors & Property Advisors"
+                  className="w-full min-h-[40px] px-3 py-2 border border-slate-300 rounded-md"
+                />
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-slate-700 mb-1">
-                    Cluster
+                    Pillar
                   </label>
                   <select
                     value={newCluster}
                     onChange={(e) => setNewCluster(e.target.value as SeoCluster)}
                     className="w-full min-h-[40px] px-2.5 py-2 text-xs border border-slate-300 rounded-md bg-white"
                   >
-                    {CLUSTER_OPTIONS.filter((c) => c !== 'All' && c !== 'Core Website').map(
-                      (c) => (
-                        <option key={c} value={c}>
-                          {c}
-                        </option>
-                      )
-                    )}
+                    {REAL_ESTATE_CLUSTERS.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
                   </select>
                 </div>
                 <div>
@@ -1119,30 +1330,18 @@ export default function AdminDashboardClient() {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Area Focus
-                </label>
-                <input
-                  type="text"
-                  value={newAreaFocus}
-                  onChange={(e) => setNewAreaFocus(e.target.value)}
-                  className="w-full min-h-[40px] px-3 py-2 border border-slate-300 rounded-md"
-                />
-              </div>
-
-              <div className="flex items-center justify-end gap-3 pt-2">
+              <div className="pt-2 flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowPublishModal(false)}
-                  className="px-4 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-md"
+                  className="min-h-[40px] px-4 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={publishing}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 rounded-md"
+                  className="min-h-[40px] px-4 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md disabled:opacity-60"
                 >
                   {publishing ? 'Publishing...' : 'Publish & Sync Sitemap'}
                 </button>

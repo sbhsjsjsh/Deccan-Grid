@@ -10,11 +10,11 @@ export async function POST(req: NextRequest) {
     const businessType =
       typeof body.businessType === 'string'
         ? body.businessType.trim().slice(0, 120)
-        : 'Website Design';
+        : '₹9,999 All-in-One Realtor Website';
     const area =
-      typeof body.area === 'string'
+      typeof body.area === 'string' && body.area.trim()
         ? body.area.trim().slice(0, 120)
-        : 'Shivajinagar, Bengaluru';
+        : 'Real Estate Agency / Realtor';
     const message =
       typeof body.message === 'string' ? body.message.trim().slice(0, 1500) : '';
     const sourceSlug =
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
     const digits = phone.replace(/[^\d]/g, '');
     if (digits.length < 10 || digits.length > 15) {
       return NextResponse.json(
-        { ok: false, error: 'Please provide a valid 10-digit phone or WhatsApp number.' },
+        { ok: false, error: 'Please provide a valid 10-digit phone number.' },
         { status: 400 }
       );
     }

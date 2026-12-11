@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getLiveIndexablePages } from '@/lib/seo-store';
+import { getLiveIndexableSummaries } from '@/lib/seo-store';
 import { resolveSiteUrl } from '@/lib/server-url';
 
 export const dynamic = 'force-dynamic';
@@ -15,7 +15,7 @@ function escapeXml(str: string): string {
 
 export async function GET() {
   const siteUrl = await resolveSiteUrl();
-  const pages = getLiveIndexablePages();
+  const pages = getLiveIndexableSummaries();
 
   const urlNodes = pages
     .map((page) => {

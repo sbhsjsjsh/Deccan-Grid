@@ -37,11 +37,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Website Developer in Shivajinagar | DeccanGrid',
+    default: 'Real Estate Website Design for Realtors | DeccanGrid Studio',
     template: '%s',
   },
   description:
-    'Get a complete, mobile-friendly, SEO-ready business website in Shivajinagar, Bengaluru for ₹9,999. Built to rank on Google and bring enquiries | DeccanGrid',
+    'Get a complete, mobile-friendly, SEO-ready real estate website for ₹9,999. Built for realtors, brokers, and property advisors to win leads | DeccanGrid Studio',
   alternates: {
     canonical: siteUrl,
   },
@@ -50,15 +50,15 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: siteUrl,
     siteName: SITE_CONFIG.businessName,
-    title: 'Website Developer in Shivajinagar | DeccanGrid',
+    title: 'Real Estate Website Design for Realtors | DeccanGrid Studio',
     description:
-      'Complete ₹9,999 business website design & local SEO in Shivajinagar, Bengaluru built to rank on Google and bring local enquiries | DeccanGrid',
+      'Complete ₹9,999 real estate website design & realtor SEO engineered to rank on Google and capture exclusive buyer and seller enquiries | DeccanGrid Studio',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Website Developer in Shivajinagar | DeccanGrid',
+    title: 'Real Estate Website Design for Realtors | DeccanGrid Studio',
     description:
-      'Complete ₹9,999 business website design & local SEO in Shivajinagar, Bengaluru built to rank on Google and bring local enquiries | DeccanGrid',
+      'Complete ₹9,999 real estate website design & realtor SEO engineered to rank on Google and capture exclusive buyer and seller enquiries | DeccanGrid Studio',
   },
   robots: {
     index: true,
@@ -76,31 +76,21 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const localBusinessSchema = {
+  const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
-    '@id': `${siteUrl}/#localbusiness`,
+    '@id': `${siteUrl}/#organization`,
     name: SITE_CONFIG.businessName,
     description:
-      'Website design, custom web development, e-commerce engineering, and local SEO agency in Shivajinagar, Bengaluru serving Commercial Street, Infantry Road, Cunningham Road, and central Bengaluru.',
+      'Real estate website design, property showcase engineering, and organic realtor SEO studio helping independent realtors, brokers, and developers win direct buyer and seller leads.',
     url: siteUrl,
-    priceRange: '₹₹',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: SITE_CONFIG.address.locality,
-      addressRegion: SITE_CONFIG.address.region,
-      postalCode: SITE_CONFIG.address.postalCode,
-      addressCountry: SITE_CONFIG.address.country,
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: SITE_CONFIG.geo.latitude,
-      longitude: SITE_CONFIG.geo.longitude,
-    },
-    areaServed: SITE_CONFIG.serviceAreas.map((area) => ({
-      '@type': 'Place',
-      name: `${area}, Bengaluru`,
-    })),
+    priceRange: '₹9,999',
+    serviceType: [
+      'Real Estate Website Design',
+      'Realtor SEO & Content Architecture',
+      'Property Portal & Showcase Development',
+      'Buyer & Seller Lead Capture Systems',
+    ],
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -120,7 +110,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <html
-      lang="en-IN"
+      lang="en"
       className={`${bricolage.variable} ${jakarta.variable} ${jetbrains.variable}`}
     >
       <body
@@ -129,7 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       >
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: safeJsonLd(localBusinessSchema) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(organizationSchema) }}
         />
         <SiteHeader />
         <main className="flex-1">{children}</main>

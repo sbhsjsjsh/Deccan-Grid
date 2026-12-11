@@ -12,13 +12,13 @@ interface EnquiryFormProps {
 
 export default function EnquiryForm({
   sourceSlug,
-  defaultArea = 'Shivajinagar, Bengaluru',
-  heading = 'Request a Free Quote',
+  defaultArea = 'Independent Realtor',
+  heading = 'Request Your ₹9,999 Realtor Website',
   compact = false,
 }: EnquiryFormProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [businessType, setBusinessType] = useState('Business Website Design');
+  const [businessType, setBusinessType] = useState('Independent Realtor Website (₹9,999)');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,7 +34,7 @@ export default function EnquiryForm({
     }
     const cleanPhone = phone.replace(/[^\d+]/g, '');
     if (cleanPhone.length < 10) {
-      setError('Please enter a valid 10-digit phone or WhatsApp number.');
+      setError('Please enter a valid 10-digit phone number.');
       return;
     }
 
@@ -79,7 +79,7 @@ export default function EnquiryForm({
               Enquiry received
             </h3>
             <p className="text-sm text-slate-600">
-              Thank you for reaching out. We will get back to you shortly with a clear quote.
+              Thank you for reaching out. We will follow up shortly with your 5–7 day realtor website launch plan.
             </p>
           </div>
         </div>
@@ -109,7 +109,7 @@ export default function EnquiryForm({
           {heading}
         </h3>
         <p className="text-xs text-slate-500">
-          Share your requirements and we will get back to you promptly.
+          Share your real estate focus and we will get back to you promptly.
         </p>
       </div>
 
@@ -139,7 +139,7 @@ export default function EnquiryForm({
         </div>
         <div>
           <label htmlFor={`phone-${sourceSlug}`} className="block text-xs font-medium text-slate-700 mb-1">
-            Phone / WhatsApp *
+            Phone Number *
           </label>
           <input
             id={`phone-${sourceSlug}`}
@@ -155,7 +155,7 @@ export default function EnquiryForm({
 
       <div>
         <label htmlFor={`service-${sourceSlug}`} className="block text-xs font-medium text-slate-700 mb-1">
-          What do you need?
+          Your Real Estate Focus
         </label>
         <select
           id={`service-${sourceSlug}`}
@@ -163,11 +163,11 @@ export default function EnquiryForm({
           onChange={(e) => setBusinessType(e.target.value)}
           className="w-full min-h-[42px] px-3 py-2 text-sm bg-white border border-slate-300 rounded-md text-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-blue-700"
         >
-          <option>Business Website Design</option>
-          <option>E-Commerce / Online Store</option>
-          <option>Shivajinagar Local SEO &amp; Google Maps</option>
-          <option>Website Redesign &amp; Speed Fix</option>
-          <option>Free Website &amp; SEO Review</option>
+          <option>Independent Realtor Website (₹9,999)</option>
+          <option>Real Estate Brokerage / Agency Website (₹9,999)</option>
+          <option>Luxury Property &amp; Villa Showcase (₹9,999)</option>
+          <option>Commercial Real Estate / Developer Site (₹9,999)</option>
+          <option>Realtor SEO &amp; Website Redesign</option>
         </select>
       </div>
 
@@ -180,7 +180,7 @@ export default function EnquiryForm({
           rows={2}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Tell us about your shop, clinic, or business..."
+          placeholder="Tell us about your listings, brokerage, or lead goals..."
           className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md text-slate-950 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-blue-700"
         />
       </div>
